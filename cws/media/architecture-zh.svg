@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="t d" lang="zh-CN">
+<title id="t">Code World Simulator 系统架构</title>
+<desc id="d">由左至右展示世界定义、模型构建、物理计算和渲染。上方的语言指令在帧间提交，下方分别输出传感读数、离线影片与实时视图。</desc>
+<defs><marker id="arr" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#526a65"/></marker></defs>
+<rect x="0" y="0" width="1200" height="608" rx="0" fill="white" stroke="none"/>
+<rect x="18" y="20" width="260" height="221" rx="6" fill="#eff7f0" stroke="#b9d2c1"/>
+<rect x="18" y="285" width="260" height="185" rx="6" fill="#f3f7f3" stroke="#b9d2c1"/>
+<rect x="330" y="20" width="480" height="91" rx="6" fill="#fff7ec" stroke="#e0c39c"/>
+<rect x="330" y="156" width="480" height="314" rx="7" fill="#edf5f7" stroke="#a9c6ca"/>
+<rect x="842" y="20" width="338" height="450" rx="6" fill="#f5f2f8" stroke="#d3c8dc"/>
+<path d="M148 241v40" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M279 377h49" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M572 112v42" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M811 285h29" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="163" y="266" text-anchor="start" fill="#446454" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13" font-weight="400" data-max="0" >世界描述</text>
+<text x="585" y="137" text-anchor="start" fill="#765421" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="0" >提交或恢复检查点</text>
+<text x="34" y="51" text-anchor="start" fill="#226147" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" data-max="0" >资产与世界定义</text>
+<text x="34" y="73" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="0" >JSON · Python · URDF · MJCF · USD</text>
+<path d="M37 102h38m-32 9h47m-47 9h23m-29 10h38" fill="none" stroke="#5b8569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103 117h30" fill="none" stroke="#6d8a76" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polygon points="149.0,104.0 167.0,95.7 185.0,104.0 167.0,112.3" fill="#dcf0e1" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="149.0,104.0 167.0,112.3 167.0,147.3 149.0,139.0" fill="#c0e0cc" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="167.0,112.3 185.0,104.0 185.0,139.0 167.0,147.3" fill="#e6f5e9" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M149 104l18 43.28 m0 -35l18 26.72 M149 104h36" fill="none" stroke="#638570" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="184.0,101.0 198.0,94.6 212.0,101.0 198.0,107.4" fill="#dcf0e1" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="184.0,101.0 198.0,107.4 198.0,131.4 184.0,125.0" fill="#c0e0cc" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="198.0,107.4 212.0,101.0 212.0,125.0 198.0,131.4" fill="#e6f5e9" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M184 101l14 30.44 m0 -24l14 17.56 M184 101h28" fill="none" stroke="#638570" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="165.0,88.0 185.0,78.8 205.0,88.0 185.0,97.2" fill="#dcf0e1" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="165.0,88.0 185.0,97.2 185.0,141.2 165.0,132.0" fill="#c0e0cc" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="185.0,97.2 205.0,88.0 205.0,132.0 185.0,141.2" fill="#e6f5e9" stroke="#638570" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M165 88l20 53.2 m0 -44l20 34.8 M165 88h40" fill="none" stroke="#638570" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 150h228" fill="none" stroke="#c7dacc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="176" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15.5" font-weight="700" data-max="231" >程序化网格、机器人与关节</text>
+<text x="34" y="199" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="232" >OpenPBR 外观与物理材质</text>
+<text x="34" y="222" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="232" >密度、接触参数与控制规则</text>
+<text x="34" y="315" text-anchor="start" fill="#226147" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" data-max="0" >构建模型</text>
+<text x="34" y="337" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="0" >规范化实体与关节</text>
+<polygon points="44.0,370.0 50.0,349.0 77.0,344.0 86.0,359.0 76.0,372.0 67.0,359.0 61.0,377.0" fill="#e5efe6" stroke="#649473" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M98 361h29" fill="none" stroke="#659075" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<polygon points="144.0,357.0 155.0,345.0 173.0,348.0 162.0,363.0 148.0,370.0" fill="#bbd8bc" stroke="#58836b" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="163.0,364.0 174.0,350.0 188.0,354.0 183.0,369.0 170.0,376.0" fill="#d2e6ce" stroke="#58836b" stroke-linejoin="round" stroke-width="1.1"/>
+<text x="34" y="402" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15.5" font-weight="700" data-max="230" >可视网格 / 碰撞代理</text>
+<text x="34" y="426" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.8" font-weight="400" data-max="230" >凸包、CoACD 分解、缓存</text>
+<text x="34" y="450" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.8" font-weight="400" data-max="230" >Newton 模型与设备状态数组</text>
+<text x="350" y="49" text-anchor="start" fill="#775221" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="20" font-weight="700" data-max="0" >运行中编辑</text>
+<text x="350" y="74" text-anchor="start" fill="#624c32" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="400" data-max="442" >自然语言 → 代码补丁 → 能力检查 → 试运行</text>
+<text x="350" y="97" text-anchor="start" fill="#6b5d49" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="442" >结构补丁在后台构建，帧边界交换</text>
+<text x="350" y="185" text-anchor="start" fill="#20596a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" data-max="0" >物理运行时</text>
+<text x="350" y="207" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="0" >控制规则 → 碰撞检测 → 分域求解与耦合</text>
+<path d="M349 221h441" fill="none" stroke="#bdd1d5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="357.0,254.0 365.0,250.3 373.0,254.0 365.0,257.7" fill="#e5f1f3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="357.0,254.0 365.0,257.7 365.0,266.7 357.0,263.0" fill="#b2d2d7" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="365.0,257.7 373.0,254.0 373.0,263.0 365.0,266.7" fill="#c9e0e3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="372.0,260.0 379.0,256.8 386.0,260.0 379.0,263.2" fill="#e5f1f3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="372.0,260.0 379.0,263.2 379.0,270.2 372.0,267.0" fill="#b2d2d7" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="379.0,263.2 386.0,260.0 386.0,267.0 379.0,270.2" fill="#c9e0e3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="361.0,245.0 368.0,241.8 375.0,245.0 368.0,248.2" fill="#e5f1f3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="361.0,245.0 368.0,248.2 368.0,256.2 361.0,253.0" fill="#b2d2d7" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="368.0,248.2 375.0,245.0 375.0,253.0 368.0,256.2" fill="#c9e0e3" stroke="#628f99" stroke-linejoin="round" stroke-width="1.1"/>
+<text x="397" y="252" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >刚体与接触</text>
+<text x="397" y="273" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >CWS 接触求解器</text>
+<path d="M586 267l10 -16 14 8 10 -12" fill="none" stroke="#51818b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="586" cy="267" r="3.5" fill="#2a6976"/>
+<circle cx="596" cy="251" r="3.5" fill="#2a6976"/>
+<circle cx="610" cy="259" r="3.5" fill="#2a6976"/>
+<circle cx="620" cy="247" r="3.5" fill="#2a6976"/>
+<text x="629" y="252" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >关节与电机</text>
+<text x="629" y="273" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >MuJoCo Warp / CWS</text>
+<path d="M353 309q6 14 11 14" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M361 307q6 14 11 14" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 305q6 14 11 14" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M377 303q6 14 11 14" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M353 309l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M356 313l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M359 317l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M362 321l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="397" y="306" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >布料与软体</text>
+<text x="397" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Newton VBD</text>
+<path d="M584 303v21h37V303" fill="none" stroke="#5295a6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="588.0" cy="310.6" r="2.3" fill="#6da7b3"/>
+<circle cx="594.6" cy="312.0" r="2.3" fill="#6da7b3"/>
+<circle cx="601.2" cy="313.4" r="2.3" fill="#6da7b3"/>
+<circle cx="607.8" cy="310.6" r="2.3" fill="#6da7b3"/>
+<circle cx="614.4" cy="312.0" r="2.3" fill="#6da7b3"/>
+<circle cx="590.0" cy="317.6" r="2.3" fill="#6da7b3"/>
+<circle cx="596.6" cy="319.0" r="2.3" fill="#6da7b3"/>
+<circle cx="603.2" cy="320.4" r="2.3" fill="#6da7b3"/>
+<circle cx="609.8" cy="317.6" r="2.3" fill="#6da7b3"/>
+<circle cx="616.4" cy="319.0" r="2.3" fill="#6da7b3"/>
+<text x="629" y="306" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >液体与浮力</text>
+<text x="629" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >局部 PBF</text>
+<circle cx="368.0" cy="353" r="2.7" fill="#7f8d78"/>
+<circle cx="364.5" cy="360" r="2.7" fill="#7f8d78"/>
+<circle cx="371.5" cy="360" r="2.7" fill="#7f8d78"/>
+<circle cx="361.0" cy="367" r="2.7" fill="#7f8d78"/>
+<circle cx="368.0" cy="367" r="2.7" fill="#7f8d78"/>
+<circle cx="375.0" cy="367" r="2.7" fill="#7f8d78"/>
+<circle cx="357.5" cy="374" r="2.7" fill="#7f8d78"/>
+<circle cx="364.5" cy="374" r="2.7" fill="#7f8d78"/>
+<circle cx="371.5" cy="374" r="2.7" fill="#7f8d78"/>
+<circle cx="378.5" cy="374" r="2.7" fill="#7f8d78"/>
+<text x="397" y="360" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >沙、黏土与泥浆</text>
+<text x="397" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >显式 / 隐式 MPM</text>
+<path d="M586 377c2 -12 19 -3 24 -14s-15 -16 -17 -4s17 10 23 -3" fill="none" stroke="#63939a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="629" y="360" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >烟气与热传导</text>
+<text x="629" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >网格压力 / 热传递</text>
+<path d="M350 399h440" fill="none" stroke="#bdd1d5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="350" y="424" text-anchor="start" fill="#20596a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="440" >刚体与连续介质双向传力</text>
+<text x="350" y="449" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.2" font-weight="400" data-max="441" >Warp FrameGraph 重放计算，World 推进时钟</text>
+<text x="862" y="51" text-anchor="start" fill="#654a7b" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="700" data-max="0" >实时渲染</text>
+<text x="862" y="73" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14" font-weight="400" data-max="0" >着色几何与模拟状态</text>
+<polygon points="981.0,137.0 996.0,130.1 1011.0,137.0 996.0,143.9" fill="#e6dced" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="981.0,137.0 996.0,143.9 996.0,168.9 981.0,162.0" fill="#c4b0cf" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="996.0,143.9 1011.0,137.0 1011.0,162.0 996.0,168.9" fill="#d5c8df" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M983 143.25l13 5.98l13 -5.98" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M983 149.5l13 5.98l13 -5.98" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M983 155.75l13 5.98l13 -5.98" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1006.0,118.0 1026.0,108.8 1046.0,118.0 1026.0,127.2" fill="#e6dced" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="1006.0,118.0 1026.0,127.2 1026.0,173.2 1006.0,164.0" fill="#c4b0cf" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="1026.0,127.2 1046.0,118.0 1046.0,164.0 1026.0,173.2" fill="#d5c8df" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M1008 129.5l18 8.280000000000001l18 -8.280000000000001" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1008 141.0l18 8.280000000000001l18 -8.280000000000001" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1008 152.5l18 8.280000000000001l18 -8.280000000000001" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1036.0,139.0 1049.0,133.0 1062.0,139.0 1049.0,145.0" fill="#e6dced" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="1036.0,139.0 1049.0,145.0 1049.0,166.0 1036.0,160.0" fill="#c4b0cf" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<polygon points="1049.0,145.0 1062.0,139.0 1062.0,160.0 1049.0,166.0" fill="#d5c8df" stroke="#866d93" stroke-linejoin="round" stroke-width="1.1"/>
+<path d="M1038 144.25l11 5.0600000000000005l11 -5.0600000000000005" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1038 149.5l11 5.0600000000000005l11 -5.0600000000000005" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1038 154.75l11 5.0600000000000005l11 -5.0600000000000005" fill="none" stroke="#866d93" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M882 136l15 -9v19l-15 -6z" fill="none" stroke="#756286" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M897 131l98 -18m-98 24l94 -1m-94 6l90 13" fill="none" stroke="#a988b3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M933 109l12 3v44l-12 -4z" fill="none" stroke="#91769f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="863" y="189" text-anchor="start" fill="#654a7b" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="700" data-max="0" >路径追踪</text>
+<text x="863" y="211" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="295" >Warp 波前内核 / OptiX 单次启动</text>
+<text x="863" y="237" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.5" font-weight="400" data-max="297" >材质采样、光照、体积与时域降噪</text>
+<path d="M861 252h299" fill="none" stroke="#d9cede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="863" y="281" text-anchor="start" fill="#654a7b" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="0" >每帧输入</text>
+<text x="863" y="306" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="297" >位姿、动态网格、液面、烟气体积</text>
+<path d="M861 328h299" fill="none" stroke="#d9cede" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="863" y="360" text-anchor="start" fill="#654a7b" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="0" >并行调度</text>
+<text x="863" y="385" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="297" >绘制本帧时推进下一帧物理</text>
+<text x="863" y="409" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="297" >帧耗时反馈至采样率与分辨率</text>
+<text x="863" y="447" text-anchor="start" fill="#695578" font-family="ui-monospace,Consolas,monospace" font-size="13.8" font-weight="400" data-max="297" >OptiX · CUDA streams · governor</text>
+<path d="M518 471v24H260v21" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M518 495h98v21" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<circle cx="518" cy="495" r="3" fill="#5b7770"/>
+<path d="M1011 471v45" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="22" y="518" width="382" height="72" rx="4" fill="#f6f8f7" stroke="#cbd6cf"/>
+<text x="37" y="546" text-anchor="start" fill="#294f43" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="700" data-max="0" >传感读数</text>
+<text x="37" y="570" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="352" >接触力 · IMU · 深度 · 激光雷达</text>
+<rect x="420" y="518" width="390" height="72" rx="4" fill="#f6f8f7" stroke="#cbd6cf"/>
+<text x="435" y="546" text-anchor="start" fill="#294f43" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="700" data-max="0" >离线影片</text>
+<text x="435" y="570" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="360" >记录物理状态 → Blender Cycles</text>
+<rect x="835" y="518" width="345" height="72" rx="4" fill="#f6f8f7" stroke="#cbd6cf"/>
+<text x="850" y="546" text-anchor="start" fill="#294f43" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="17" font-weight="700" data-max="0" >实时显示</text>
+<text x="850" y="570" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="315" >原生窗口 / NVENC → 浏览器</text>
+</svg>

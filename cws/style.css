@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .sectionline a,.metrics a{color:var(--accent)}
-@media(max-width:680px){
+@media(max-width:900px){
 .bar{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:10px}
 .language{grid-column:2;grid-row:1}
 nav{grid-column:1/-1;grid-row:2;display:flex;gap:1rem;margin:0;flex-wrap:wrap;padding:.55rem 0}

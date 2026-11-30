@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="t d" lang="en">
 <title id="t">Code World Simulator architecture</title>
-<desc id="d">World definitions feed the model builder, physics runtime and renderer. Language edits commit between frames. State drives sensors, offline film and live viewers.</desc>
+<desc id="d">World definitions feed the model builder, physics runtime and renderer. Language edits commit between frames. State drives sensors, offline film and live viewers. Plain cloth distributes mass by cell area. Isolated pinned, untorn cloth uses a membrane-force predictor. Smoke uses three pressure V-cycles by default.</desc>
 <defs><marker id="arr" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#526a65"/></marker></defs>
 <rect x="0" y="0" width="1200" height="608" rx="0" fill="white" stroke="none"/>
 <rect x="18" y="20" width="260" height="221" rx="6" fill="#eff7f0" stroke="#b9d2c1"/>
@@ -76,7 +76,7 @@
 <path d="M359 317l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M362 321l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="397" y="306" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >Cloth and soft bodies</text>
-<text x="397" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Newton VBD</text>
+<text x="397" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Newton VBD · predictor</text>
 <path d="M584 303v21h37V303" fill="none" stroke="#5295a6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="588.0" cy="310.6" r="2.3" fill="#6da7b3"/>
 <circle cx="594.6" cy="312.0" r="2.3" fill="#6da7b3"/>
@@ -104,7 +104,7 @@
 <text x="397" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Explicit / implicit MPM</text>
 <path d="M586 377c2 -12 19 -3 24 -14s-15 -16 -17 -4s17 10 23 -3" fill="none" stroke="#63939a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="629" y="360" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >Gas and heat</text>
-<text x="629" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Grid pressure and heat</text>
+<text x="629" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >3 V-cycles by default</text>
 <path d="M350 399h440" fill="none" stroke="#bdd1d5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="350" y="424" text-anchor="start" fill="#20596a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="440" >Rigid bodies and continua exchange forces</text>
 <text x="350" y="449" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.2" font-weight="400" data-max="441" >Warp FrameGraph replays kernels as World advances time</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608" role="img" aria-labelledby="t d" lang="zh-CN">
 <title id="t">Code World Simulator 系统架构</title>
-<desc id="d">由左至右展示世界定义、模型构建、物理计算和渲染。上方的语言指令在帧间提交，下方分别输出传感读数、离线影片与实时视图。</desc>
+<desc id="d">由左至右展示世界定义、模型构建、物理计算和渲染。上方的语言指令在帧间提交，下方分别输出传感读数、离线影片与实时视图。 普通布料按单元面积分配质量；单独固定且未启用撕裂的布料可使用膜力预测器。烟气压力投影默认执行三次多重网格 V 循环。</desc>
 <defs><marker id="arr" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#526a65"/></marker></defs>
 <rect x="0" y="0" width="1200" height="608" rx="0" fill="white" stroke="none"/>
 <rect x="18" y="20" width="260" height="221" rx="6" fill="#eff7f0" stroke="#b9d2c1"/>
@@ -76,7 +76,7 @@
 <path d="M359 317l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M362 321l24 -6" fill="none" stroke="#699799" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="397" y="306" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >布料与软体</text>
-<text x="397" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Newton VBD</text>
+<text x="397" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >Newton VBD · 布料预测器</text>
 <path d="M584 303v21h37V303" fill="none" stroke="#5295a6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="588.0" cy="310.6" r="2.3" fill="#6da7b3"/>
 <circle cx="594.6" cy="312.0" r="2.3" fill="#6da7b3"/>
@@ -104,7 +104,7 @@
 <text x="397" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >显式 / 隐式 MPM</text>
 <path d="M586 377c2 -12 19 -3 24 -14s-15 -16 -17 -4s17 10 23 -3" fill="none" stroke="#63939a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="629" y="360" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >烟气与热传导</text>
-<text x="629" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >网格压力 / 热传递</text>
+<text x="629" y="381" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >压力投影默认 3 次 V 循环</text>
 <path d="M350 399h440" fill="none" stroke="#bdd1d5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="350" y="424" text-anchor="start" fill="#20596a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="440" >刚体与连续介质双向传力</text>
 <text x="350" y="449" text-anchor="start" fill="#435b59" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="14.2" font-weight="400" data-max="441" >Warp FrameGraph 重放计算，World 推进时钟</text>

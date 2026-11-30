@@ -15,13 +15,13 @@ header{border-bottom:1px solid var(--line)}
 nav{margin-left:auto;display:flex;gap:2rem}
 nav a,.language{font-size:.94rem;text-decoration:none}
 .language{border-left:1px solid var(--line);padding-left:1.5rem;color:var(--accent)}
-.intro{text-align:center;padding:clamp(40px,5vw,72px) 0}
+.intro{container-type:inline-size;text-align:center;padding:clamp(40px,5vw,72px) 0}
 h1,h2,h3,p{margin:0}
 .eyebrow,.sectionline span,.number,code,time{font-family:var(--mono)}
 .eyebrow{font-size:.81rem;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:.7rem}
 .eyebrow b{width:23px;height:3px;background:var(--accent)}
 .eyebrow span,.sectionline span{color:var(--dim)}
-h1{font-family:Inter,"Arial",sans-serif;font-size:clamp(1.7rem,8.25vw,7.25rem);line-height:1.05;letter-spacing:-.065em;margin-top:1.3rem;font-weight:650}
+.intro h1{white-space:nowrap;font-family:Inter,"Arial",sans-serif;font-size:min(8vw,7.25rem);font-size:min(8.9cqi,7.25rem);line-height:1.05;letter-spacing:-.065em;margin-top:1.3rem;font-weight:650}
 h1 em{font-style:normal;color:var(--accent)}
 .intro .eyebrow{justify-content:center}
 .hero-description{margin:1rem auto 1.25rem;max-width:62ch;font-size:clamp(1rem,1.25vw,1.13rem);text-wrap:pretty}

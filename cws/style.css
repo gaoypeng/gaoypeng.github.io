@@ -197,3 +197,4 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .backend-guide tbody td:last-child{grid-column:1/-1}
 .gap-list dl>div{grid-template-columns:1fr;gap:.2rem}
 }
+.release-link{display:inline-block;margin:.35rem .6rem;color:var(--accent);font-size:.92rem}

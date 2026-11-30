@@ -89,7 +89,7 @@
 <circle cx="609.8" cy="317.6" r="2.3" fill="#6da7b3"/>
 <circle cx="616.4" cy="319.0" r="2.3" fill="#6da7b3"/>
 <text x="629" y="306" text-anchor="start" fill="#244d55" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="700" data-max="169" >液体与浮力</text>
-<text x="629" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >局部 PBF</text>
+<text x="629" y="327" text-anchor="start" fill="#455f64" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="13.7" font-weight="400" data-max="169" >全局压力网格 + 局部 PBF</text>
 <circle cx="368.0" cy="353" r="2.7" fill="#7f8d78"/>
 <circle cx="364.5" cy="360" r="2.7" fill="#7f8d78"/>
 <circle cx="371.5" cy="360" r="2.7" fill="#7f8d78"/>
@@ -141,7 +141,7 @@
 <text x="863" y="360" text-anchor="start" fill="#654a7b" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="16" font-weight="700" data-max="0" >并行调度</text>
 <text x="863" y="385" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="297" >绘制本帧时推进下一帧物理</text>
 <text x="863" y="409" text-anchor="start" fill="#263b3a" font-family="Arial,Microsoft YaHei,PingFang SC,sans-serif" font-size="15" font-weight="400" data-max="297" >帧耗时反馈至采样率与分辨率</text>
-<text x="863" y="447" text-anchor="start" fill="#695578" font-family="ui-monospace,Consolas,monospace" font-size="13.8" font-weight="400" data-max="297" >OptiX · CUDA streams · governor</text>
+<text x="863" y="447" text-anchor="start" fill="#695578" font-family="ui-monospace,Consolas,monospace" font-size="13.8" font-weight="400" data-max="297" >CUDA 13.5 · Warp 与原生渲染器共用</text>
 <path d="M518 471v24H260v21" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
 <path d="M518 495h98v21" fill="none" stroke="#58706c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
 <circle cx="518" cy="495" r="3" fill="#5b7770"/>

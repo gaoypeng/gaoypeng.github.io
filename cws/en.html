@@ -7,7 +7,7 @@
   <meta name="description" content="Code World Simulator (CWS): a code-defined, live-editable GPU multiphysics simulator and real-time path tracer.">
   <meta name="author" content="Yipeng Gao">
   <link rel="stylesheet" href="style.css?v=20261129w">
-  <script defer src="gallery.js?v=20261129w"></script>
+  <script defer src="gallery.js?v=20261130a"></script>
 </head>
 <body>
 
@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.16 &middot; 2026-11-29 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">v0.0.19 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">A GPU multiphysics simulator in which geometry, materials, mechanisms, rules, and physical laws are executable code&mdash;path-traced live and edited while running through transactional patches.</p>
 
@@ -62,9 +62,9 @@
 
     <div class="action-row">
       <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">Source on GitHub</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/operators.md">Operators</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md">Full Results</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/CHANGELOG.md">Changelog</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">Operators</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">Full Results</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md">Changelog</a>
     </div>
   </header>
 
@@ -135,7 +135,7 @@
           <span>Analytical rigid-body quantities within 1%; 5/5 60 s stacks upright</span>
         </div>
         <div class="stat-cell">
-          <strong>16.4&ndash;29.5 ms</strong>
+          <strong>16.8&ndash;29.2 ms</strong>
           <span>Median 720p live physics + OptiX path-traced frame across 10 worlds</span>
         </div>
         <div class="stat-cell">
@@ -233,7 +233,7 @@
           <h3>Coupled Rigid, Cloth, Soft-Body &amp; Liquid</h3>
           <p>Surface-pressure quadrature buoys the floating object while cloth, a soft cube, crate stacks, and a Go2 quadruped couple in one step and export to Cycles.</p>
           <div class="tile-proofs">
-            <div class="tile-proof"><strong>0.989</strong><small>Buoyancy (ideal 1.0)</small></div>
+            <div class="tile-proof"><strong>0.992&ndash;0.998</strong><small>Held-under-water buoyancy (ideal 1.0)</small></div>
             <div class="tile-proof"><strong>+0.47%</strong><small>1.6 m column shift</small></div>
             <div class="tile-proof"><strong>128.80 N</strong><small>Tie load (128.81)</small></div>
           </div>
@@ -273,7 +273,7 @@
     <section id="architecture" class="prose">
       <div class="section-bar">
         <h2>System Architecture</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/architecture.md">docs/architecture.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/architecture.md">docs/architecture.md &rarr;</a>
       </div>
       <p>
         World scripts, imported models, OpenPBR materials, and control rules compile into one <code>World</code> runtime. Each physics frame is captured once as a Warp CUDA graph, while a second CUDA stream overlaps OptiX path tracing of frame <em>t&minus;1</em> with physics frame <em>t</em>. Transactional patches commit or roll back cleanly at frame boundaries.
@@ -291,24 +291,24 @@
           <h3>Unified Code &amp; Material Spec</h3>
           <p>One schema drives OpenPBR shaders alongside density, friction, stiffness, and thermal properties. Concave moving meshes undergo cached CoACD convex decomposition while preserving visual geometry.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/material.py">material.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/geomcode.py">geomcode.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/material.py">material.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/geomcode.py">geomcode.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>Transactional Live Edits &amp; Laws</h3>
           <p>Parameters, rules, and five SymPy-verified GPU law slots apply in place; structural additions build off-thread across frames and migrate poses, velocities, and support forces cleanly.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/transaction.py">transaction.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/laws.py">laws.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/transaction.py">transaction.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/laws.py">laws.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>Overlapped Path Tracing</h3>
           <p>Warp and the native OptiX renderer share one CUDA 13.5 context, choosing wavefront or single-launch path tracing per world with temporal AI denoising and a frame governor; offline mode exports to Cycles.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/render/renderer.py">renderer.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/governor.py">governor.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/render/renderer.py">renderer.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/governor.py">governor.py</a>
           </div>
         </div>
       </div>
@@ -318,10 +318,10 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>Multiphysics Solvers &amp; Ownership</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
-        Table 1 lists the default numerical backend and code ownership per domain in v0.0.16. Every GPU kernel is written in NVIDIA Warp; worlds can also select Newton VBD/XPBD rigid stepping or maximal-coordinate joints explicitly for ablations.
+        Table 1 lists the default numerical backend and code ownership per domain in v0.0.19. Every GPU kernel is written in NVIDIA Warp; worlds can also select Newton VBD/XPBD rigid stepping or maximal-coordinate joints explicitly for ablations.
       </p>
 
       <div class="table-wrap">
@@ -355,9 +355,9 @@
             </tr>
             <tr>
               <th scope="row">Liquid &amp; Buoyancy</th>
-              <td>Multigrid + PBF<small>Default since v0.0.15</small></td>
+              <td>Multigrid + PBF<small>Warm-started V-cycle (v0.0.19)</small></td>
               <td><span class="owner-label is-cws">CWS</span></td>
-              <td>Global Eulerian pressure projection precedes local PBF density correction on every substep; single primitives use surface-pressure quadrature, compound shapes use particle forces.</td>
+              <td>A global Eulerian pressure solve (one multigrid V-cycle warm-started from the previous substep) precedes local PBF density correction on every substep; every rigid body&mdash;primitives, compounds, meshes, hollow vessels, and robot links&mdash;takes its buoyancy from pressure quadrature over its wetted exterior.</td>
             </tr>
             <tr>
               <th scope="row">Sand, Soil &amp; Snow</th>
@@ -398,10 +398,10 @@
     <section id="benchmarks" class="prose">
       <div class="section-bar">
         <h2>Experimental Evaluation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md">docs/results.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">docs/results.md &rarr;</a>
       </div>
       <p>
-        We benchmark seven rigid-body simulator configurations across 16 analytical mechanics cases (25 closed-form quantities) and five 60 s stability stacks, alongside paired v0.0.15&ndash;v0.0.16 operator evaluations against specialized reference engines. Use the top-right buttons on any figure to toggle raw data tables or export SVG.
+        We benchmark seven rigid-body simulator configurations across 16 analytical mechanics cases (25 closed-form quantities) and five 60 s stability stacks, alongside paired v0.0.15&ndash;v0.0.16 operator evaluations against specialized reference engines, plus the v0.0.19 liquid-solver study. Use the top-right buttons on any figure to toggle raw data tables or export SVG.
       </p>
 
       <!-- Interactive Warm-Orange SVG Chart 1 -->
@@ -498,11 +498,11 @@
       </div>
       <p class="table-note">
         Table 2 &middot; Rigid-body suite (CWS ran 60 s stacks with sleeping disabled; MuJoCo Warp produced 5 NaNs on frictionless sphere collisions). Reports:
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md#31-the-rigid-body-suite-on-seven-simulators-measured-here">results.md §3.1</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md#33-stacks-for-60-s-and-a-ten-link-chain-measured-here">§3.3</a>.
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md#31-the-rigid-body-suite-on-seven-simulators-measured-here">results.md §3.1</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md#33-stacks-for-60-s-and-a-ten-link-chain-measured-here">§3.3</a>.
       </p>
 
-      <h3>Multiphysics Operator Comparisons (v0.0.15&ndash;v0.0.16)</h3>
+      <h3>Multiphysics Operator Comparisons (v0.0.15&ndash;v0.0.19)</h3>
       <div class="table-wrap">
         <table class="r-table">
           <thead>
@@ -534,7 +534,7 @@
               <td>4.32 ms/frame on desktop GPU; forcing CWS maximal coordinates loses 19.46%.</td>
             </tr>
 
-            <tr class="is-group"><td colspan="4">Cloth, Liquids, Granular Media &amp; Gas (v0.0.15&ndash;v0.0.16)</td></tr>
+            <tr class="is-group"><td colspan="4">Cloth, Liquids, Granular Media &amp; Gas (v0.0.15&ndash;v0.0.19)</td></tr>
             <tr>
               <th scope="row">Hanging Cloth Stretch<small>10&ndash;11 s vs. own membrane law</small></th>
               <td>+1.15% (soft strip)<small>Stiffer 1 m: &minus;0.55%</small></td>
@@ -549,9 +549,15 @@
             </tr>
             <tr>
               <th scope="row">Hydrostatic Liquid &amp; Buoyancy<small>1.6 m column / cylinder / slosh</small></th>
-              <td><strong>+0.47%</strong> density shift<small>Buoyancy 0.989 &middot; Slosh 1.5%</small></td>
+              <td><strong>+0.47%</strong> density shift<small>Held buoyancy 0.992&ndash;0.998 &middot; Slosh 1.5%</small></td>
               <td>&minus;0.1% density shift<small>SPlisHSPlasH DFSPH</small></td>
-              <td>Down from +11.4%, 1.44, 9.7% in v0.0.14; still-water bias &minus;0.25 mm vs. Newton +1.7&ndash;13.4 mm.</td>
+              <td>Down from +11.4%, 1.44, 9.7% in v0.0.14; since v0.0.19 the pressure sits within 0.09&ndash;0.12% of the converged solve (was 0.9&ndash;1.5%), lifting held buoyancy from 0.982&ndash;0.990.</td>
+            </tr>
+            <tr>
+              <th scope="row">Liquid Substep Cost<small>One substep as a recorded CUDA graph</small></th>
+              <td><strong class="best">0.71&ndash;0.94 ms</strong><small>v0.0.19 &middot; 6.6k&ndash;16k particles</small></td>
+              <td>1.08&ndash;1.40 ms<small>v0.0.18</small></td>
+              <td>terrain 1.40&rarr;0.81, demo 1.32&rarr;0.94, effects 1.08&rarr;0.71 ms (&minus;29 to &minus;42%) via a per-substep shape-distance cache, a convergent warm-started multigrid, and a second CUDA stream.</td>
             </tr>
             <tr>
               <th scope="row">Granular Sand Run-Out<small>Aspect 2.5, 63k particles</small></th>
@@ -584,10 +590,11 @@
       </div>
       <p class="table-note">
         Table 3 &middot; Protocols and raw logs:
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/desktop-5090-solver-accuracy.md">v0.0.16 desktop study</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/phase16-refsim.md">reference solvers</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/phase15-ops.md">operator benchmarks</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/CHANGELOG.md#0015---2026-11-29">v0.0.15 liquid study</a>.
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/desktop-5090-solver-accuracy.md">v0.0.16 desktop study</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/phase16-refsim.md">reference solvers</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/phase15-ops.md">operator benchmarks</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md#0015---2026-11-29">v0.0.15 liquid study</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/liquid-perf-r1.md">v0.0.19 liquid solver</a>.
       </p>
     </section>
 
@@ -595,10 +602,10 @@
     <section id="runtime" class="prose">
       <div class="section-bar">
         <h2>Runtime, Live Edits &amp; GPU Kernels</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/raw/release-0.0.15/open720.json">open720.json &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/main/docs/measurements/raw/release-0.0.19/open720.json">open720.json &rarr;</a>
       </div>
       <p>
-        On one RTX 5090 Laptop GPU, all 10 bundled worlds (including the 3.73M-triangle <code>city</code>, bimanual cube solving, four-Go2 <code>pitch</code>, water tank, sand pit, and blast street) sustain 16.4&ndash;29.5 ms median 720p frames (34&ndash;61 FPS) with warm-cache reopens in 7.9&ndash;13.4 s.
+        On one RTX 5090 Laptop GPU, all 10 bundled worlds (including the 3.73M-triangle <code>city</code>, bimanual cube solving, four-Go2 <code>pitch</code>, water tank, sand pit, and blast street) sustain 16.8&ndash;29.2 ms median 720p frames (34&ndash;60 FPS) with warm-cache reopens in 8.0&ndash;14.1 s (v0.0.19). The faster liquid solve is returned to the picture: at the 30 FPS target <code>terrain</code> now holds 3.1&ndash;4.1 samples per pixel (1.0&ndash;1.2 in v0.0.17) and <code>demo</code> 4.1&ndash;4.7 (2.4&ndash;2.6).
       </p>
 
       <!-- Interactive Warm-Orange SVG Chart 2 -->
@@ -632,7 +639,7 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>Scope &amp; Known Limitations</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
@@ -649,7 +656,7 @@
         </li>
         <li>
           <strong>Liquid &amp; bending plates</strong>
-          <span>Global-pressure surface buoyancy covers single primitives while compound colliders use local particle forces; surface tension skips global projection; bending plates deform about one axis without structural crushing.</span>
+          <span>Pressure buoyancy covers every rigid body since v0.0.17, yet flooded hulls still err by up to 4.6%; spilled liquid settles one particle layer thick and waves damp too fast; surface tension skips the global projection; bending plates deform about one axis without structural crushing.</span>
         </li>
         <li>
           <strong>Real-time visual ceiling</strong>
@@ -662,7 +669,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>Reproducibility &amp; Citation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -676,10 +683,10 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/format.md">World format</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/robots.md">Robots as code</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/film.md">Offline Cycles</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/format.md">World format</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/robots.md">Robots as code</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/film.md">Offline Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
         <div class="code-col">
@@ -691,7 +698,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.16},
+  version = {0.0.19},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

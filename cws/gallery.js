@@ -425,30 +425,30 @@
     },
     worldFrames: {
       type: 'bar',
-      title: say('Live 720p physics + OptiX path-tracing frame time across 10 bundled worlds', '10 个内置世界 720p 实时仿真 + OptiX 路径追踪帧耗时（v0.0.15）'),
+      title: say('Live 720p physics + OptiX path-tracing frame time across 10 bundled worlds (v0.0.19)', '10 个内置世界 720p 实时仿真 + OptiX 路径追踪帧耗时（v0.0.19）'),
       caption: say(
-        'RTX 5090 Laptop, warm-cache reopen across 300 frames per world (1.0–6.0 spp). All 20 first-open and reopen checks pass the 41.7 ms (24 Hz) gate; medians stay under 30 ms.',
-        'RTX 5090 Laptop 单卡热缓存重开 300 帧实测（1.0–6.0 spp）。全部 10 个世界首开与重开 20 项均通过 41.7 ms（24 Hz）门槛，稳态中位帧耗时均低于 30 ms。'
+        'RTX 5090 Laptop, warm-cache reopen across 300 frames per world (3.1–6.0 spp). All 20 first-open and reopen checks pass the 41.7 ms (24 Hz) gate; medians stay under 30 ms.',
+        'RTX 5090 Laptop 单卡热缓存重开 300 帧实测（3.1–6.0 spp）。全部 10 个世界首开与重开 20 项均通过 41.7 ms（24 Hz）门槛，稳态中位帧耗时均低于 30 ms。'
       ),
-      source: 'release-0.0.15/open720.json',
+      source: 'release-0.0.19/open720.json',
       xLabel: say('Bundled world', '内置世界'),
       yLabel: say('Frame time (ms)', '帧耗时 (ms)'),
       yDomain: [0, 44],
       refLine: { y: 33.3, label: say('30 FPS target (33.3 ms)', '30 FPS 目标线 (33.3 ms)') },
-      categories: ['pitch', 'yard', 'sandbox', 'blast', 'effects', 'city', 'cube_rm', 'cube_slv', 'demo', 'terrain'],
+      categories: ['pitch', 'yard', 'blast', 'sandbox', 'terrain', 'cube_slv', 'effects', 'city', 'cube_rm', 'demo'],
       series: [
-        { name: say('Median (ms)', '中位数 (ms)'), values: [[0, 16.4], [1, 20.6], [2, 22.4], [3, 22.5], [4, 26.4], [5, 27.2], [6, 27.5], [7, 28.5], [8, 28.7], [9, 29.5]] },
-        { name: say('p99 (ms)', 'p99 (ms)'), values: [[0, 22.1], [1, 27.7], [2, 30.2], [3, 39.8], [4, 33.7], [5, 32.8], [6, 32.6], [7, 33.1], [8, 33.7], [9, 35.7]] },
+        { name: say('Median (ms)', '中位数 (ms)'), values: [[0, 16.9], [1, 21.0], [2, 22.2], [3, 22.7], [4, 25.0], [5, 25.5], [6, 26.9], [7, 27.6], [8, 28.3], [9, 29.2]] },
+        { name: say('p99 (ms)', 'p99 (ms)'), values: [[0, 23.6], [1, 27.8], [2, 39.4], [3, 33.4], [4, 40.4], [5, 31.7], [6, 35.3], [7, 34.0], [8, 36.1], [9, 35.6]] },
       ],
     },
     kernelSpeed: {
       type: 'bar',
       title: say('Solver & GPU kernel step cost: Reference / prior layout vs. CWS (lower is better)', '关键求解器与 GPU 算子单步耗时对比：基线 vs. CWS（越低越好）'),
       caption: say(
-        'Paired GPU measurements across six workloads: 100k broadphase (Newton SAP), 1k pile (libuipc IPC vs. CWS default), 63k sand MPM (Newton Implicit), 10k patch packing, 1 m cloth (Style3D), and 100k sleeping.',
-        '六项配对 GPU 实测：10 万箱宽相（对比 Newton SAP）、1,000 箱堆积（对比 libuipc IPC）、6.3 万沙粒（对比 Newton 隐式 MPM）、1 万箱接触打包、1 m 布条（对比 Style3D）与 10 万箱休眠。'
+        'Paired GPU measurements across seven workloads: 100k broadphase (Newton SAP), 1k pile (libuipc IPC vs. CWS default), 63k sand MPM (Newton Implicit), 10k patch packing, 1 m cloth (Style3D), 100k sleeping, and one 8.8k-particle liquid substep with the global pressure solve (terrain, v0.0.18 vs. v0.0.19).',
+        '七项配对 GPU 实测：10 万箱宽相（对比 Newton SAP）、1,000 箱堆积（对比 libuipc IPC）、6.3 万沙粒（对比 Newton 隐式 MPM）、1 万箱接触打包、1 m 布条（对比 Style3D）、10 万箱休眠，以及含全局压力求解的 8,800 粒子液体单个子步（terrain，v0.0.18 对比 v0.0.19）。'
       ),
-      source: 'phase1-efficiency · phase15-ops · desktop-5090',
+      source: 'phase1-efficiency · phase15-ops · desktop-5090 · liquid-perf-r1',
       xLabel: say('Workload', '测试算子'),
       yLabel: say('Time per step / frame (ms)', '耗时 (ms)'),
       yDomain: [0, 32],
@@ -459,10 +459,11 @@
         say('Pack 10k', '打包 10k'),
         say('Cloth 1m', '布条 1m'),
         say('Sleep 100k', '休眠 100k'),
+        say('Liquid 8.8k', '液体 8.8k'),
       ],
       series: [
-        { name: say('Reference / Prior', '基线 / 改动前'), values: [[0, 23.0], [1, 22.4], [2, 28.3], [3, 13.12], [4, 11.8], [5, 7.38]] },
-        { name: say('CWS', 'CWS 实现'), values: [[0, 3.27], [1, 4.3], [2, 5.7], [3, 6.18], [4, 4.8], [5, 2.75]] },
+        { name: say('Reference / Prior', '基线 / 改动前'), values: [[0, 23.0], [1, 22.4], [2, 28.3], [3, 13.12], [4, 11.8], [5, 7.38], [6, 1.40]] },
+        { name: say('CWS', 'CWS 实现'), values: [[0, 3.27], [1, 4.3], [2, 5.7], [3, 6.18], [4, 4.8], [5, 2.75], [6, 0.81]] },
       ],
     },
   };

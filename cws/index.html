@@ -7,7 +7,7 @@
   <meta name="description" content="Code World Simulator (CWS)：以代码定义、可在运行中实时修改的 GPU 多物理世界仿真与路径追踪平台。">
   <meta name="author" content="Yipeng Gao">
   <link rel="stylesheet" href="style.css?v=20261129w">
-  <script defer src="gallery.js?v=20261129w"></script>
+  <script defer src="gallery.js?v=20261130a"></script>
 </head>
 <body>
 
@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.16 &middot; 2026-11-29 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">v0.0.19 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">以代码定义几何、材质、机构与物理定律，在单一 GPU 进程内耦合推进多物理场与实时路径追踪，并允许自然语言补丁在线修改运行中的世界。</p>
 
@@ -62,9 +62,9 @@
 
     <div class="action-row">
       <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">GitHub 源码</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/operators.md">算子清单</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md">完整实验报告</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/CHANGELOG.md">更新日志</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">算子清单</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">完整实验报告</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md">更新日志</a>
     </div>
   </header>
 
@@ -135,7 +135,7 @@
           <span>16 项刚体解析基准误差 &le; 1%，5 组 60 s 堆叠全部直立</span>
         </div>
         <div class="stat-cell">
-          <strong>16.4&ndash;29.5 ms</strong>
+          <strong>16.8&ndash;29.2 ms</strong>
           <span>10 个内置世界 720p 实时仿真 + 路径追踪中位帧耗时</span>
         </div>
         <div class="stat-cell">
@@ -233,7 +233,7 @@
           <h3>刚体、布料、软体与全局水压耦合</h3>
           <p>水箱中浮体按全局压力表面积分受力，与布料、软体及刚体双向交换动量，并无缝导出至 Blender Cycles。</p>
           <div class="tile-proofs">
-            <div class="tile-proof"><strong>0.989</strong><small>浮力比（理想 1.0）</small></div>
+            <div class="tile-proof"><strong>0.992&ndash;0.998</strong><small>水下浮力比（理想 1.0）</small></div>
             <div class="tile-proof"><strong>+0.47%</strong><small>1.6 m 水柱密度差</small></div>
             <div class="tile-proof"><strong>128.80 N</strong><small>布水拉力（理论 128.81）</small></div>
           </div>
@@ -273,7 +273,7 @@
     <section id="architecture" class="prose">
       <div class="section-bar">
         <h2>系统架构</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/architecture.md">docs/architecture.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/architecture.md">docs/architecture.md &rarr;</a>
       </div>
       <p>
         所有世界脚本、导入模型、OpenPBR 材质与控制规则编译为单一 <code>World</code> 运行时。单帧多物理步进录制为 Warp CUDA 计算图复用执行；第二条 CUDA 流并行绘制上一帧状态；自然语言补丁通过检查点与帧边界热切换实现原子提交或回滚。
@@ -291,24 +291,24 @@
           <h3>统一代码与材质表征</h3>
           <p>同一份描述同时驱动 OpenPBR 着色器与密度、摩擦、热学参数；动态凹形网格自动做缓存化 CoACD 凸分解，渲染保留原始高精网格。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/material.py">material.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/geomcode.py">geomcode.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/material.py">material.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/geomcode.py">geomcode.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>事务性热更新与定律槽</h3>
           <p>参数、规则与 5 类经 SymPy 校验的 GPU 定律槽原地生效；增删实体在后台分帧构建并于帧边界无损迁移位姿、速度与支撑力。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/transaction.py">transaction.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/laws.py">laws.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/transaction.py">transaction.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/laws.py">laws.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>双流重叠实时路径追踪</h3>
           <p>Warp 与原生 OptiX 共享单一 CUDA 13.5 环境，按场景自动选用波前或单次启动内核，辅以时域 AI 降噪与帧率调度；离线导出至 Cycles。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/render/renderer.py">renderer.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/cws/governor.py">governor.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/render/renderer.py">renderer.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/governor.py">governor.py</a>
           </div>
         </div>
       </div>
@@ -318,10 +318,10 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>多物理求解器与开源分工</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
-        表 1 列出 v0.0.16 默认路径下各物理域及渲染模块的求解归属。所有 GPU 内核基于 NVIDIA Warp 编写；同一世界亦可显式切换 Newton VBD / XPBD 刚体或最大坐标关节用于消融对比。
+        表 1 列出 v0.0.19 默认路径下各物理域及渲染模块的求解归属。所有 GPU 内核基于 NVIDIA Warp 编写；同一世界亦可显式切换 Newton VBD / XPBD 刚体或最大坐标关节用于消融对比。
       </p>
 
       <div class="table-wrap">
@@ -355,9 +355,9 @@
             </tr>
             <tr>
               <th scope="row">液体与浮力</th>
-              <td>全局多重网格 + PBF<small>v0.0.15 默认</small></td>
+              <td>全局多重网格 + PBF<small>v0.0.19 单次热启动 V-cycle</small></td>
               <td><span class="owner-label is-cws">CWS 自研</span></td>
-              <td>每子步先在欧拉网格解全局泊松压力再校正局部密度；单一基本形状按表面压力积分算浮力，复合形状沿用局部粒子推力。</td>
+              <td>每子步先在欧拉网格解全局泊松压力（以上一子步的解热启动，一次 V-cycle），再做局部 PBF 密度校正；所有刚体——基本形状、复合体、网格、空心容器与机器人连杆——都按湿润外表面的压力积分得到浮力。</td>
             </tr>
             <tr>
               <th scope="row">沙、土与雪</th>
@@ -398,10 +398,10 @@
     <section id="benchmarks" class="prose">
       <div class="section-bar">
         <h2>跨引擎精度对比</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md">docs/results.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">docs/results.md &rarr;</a>
       </div>
       <p>
-        我们在 16 项刚体解析力学基准（共 25 个闭式物理量）及 5 组 60 s 高危堆叠上对比了 7 套仿真配置，并在 v0.0.15&ndash;v0.0.16 对刚体堆积、关节链、悬挂布料、静水柱、沙柱与热烟羽完成了与专业参考引擎的配对复测。点击图表右上角可随时切换原始数据表或导出矢量 SVG。
+        我们在 16 项刚体解析力学基准（共 25 个闭式物理量）及 5 组 60 s 高危堆叠上对比了 7 套仿真配置，并在 v0.0.15&ndash;v0.0.16 对刚体堆积、关节链、悬挂布料、静水柱、沙柱与热烟羽完成了与专业参考引擎的配对复测，并加入 v0.0.19 液体求解器专项。点击图表右上角可随时切换原始数据表或导出矢量 SVG。
       </p>
 
       <!-- Interactive Warm-Orange SVG Chart 1 -->
@@ -498,11 +498,11 @@
       </div>
       <p class="table-note">
         表 2 &middot; 刚体解析基准（CWS 关闭休眠完成全部 60 s 堆叠测试；MuJoCo Warp 在无摩擦双球正碰中出现 5 项 NaN）。来源：
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md#31-the-rigid-body-suite-on-seven-simulators-measured-here">results.md §3.1</a> 与
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/results.md#33-stacks-for-60-s-and-a-ten-link-chain-measured-here">§3.3</a>。
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md#31-the-rigid-body-suite-on-seven-simulators-measured-here">results.md §3.1</a> 与
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md#33-stacks-for-60-s-and-a-ten-link-chain-measured-here">§3.3</a>。
       </p>
 
-      <h3>多物理算子对照（v0.0.15&ndash;v0.0.16）</h3>
+      <h3>多物理算子对照（v0.0.15&ndash;v0.0.19）</h3>
       <div class="table-wrap">
         <table class="r-table">
           <thead>
@@ -534,7 +534,7 @@
               <td>4.32 ms/帧；若强制走 CWS 最大坐标求解，能量损失为 19.46%。</td>
             </tr>
 
-            <tr class="is-group"><td colspan="4">布料、液体、颗粒与烟气（v0.0.15&ndash;v0.0.16）</td></tr>
+            <tr class="is-group"><td colspan="4">布料、液体、颗粒与烟气（v0.0.15&ndash;v0.0.19）</td></tr>
             <tr>
               <th scope="row">悬挂布条伸长误差<small>10&ndash;11 s，各自膜模型</small></th>
               <td>+1.15%（软条）<small>较硬 1 m：&minus;0.55%</small></td>
@@ -549,9 +549,15 @@
             </tr>
             <tr>
               <th scope="row">静水柱压缩与浮力<small>1.6 m / 圆柱 / 晃荡</small></th>
-              <td><strong>+0.47%</strong> 密度差<small>浮力 0.989 &middot; 晃荡 1.5%</small></td>
+              <td><strong>+0.47%</strong> 密度差<small>水下浮力 0.992&ndash;0.998 &middot; 晃荡 1.5%</small></td>
               <td>&minus;0.1% 密度差<small>SPlisHSPlasH DFSPH</small></td>
-              <td>较 v0.0.14（+11.4%、浮力 1.44、晃荡 9.7%）大幅改善；静水面偏差 &minus;0.25 mm（Newton +1.7&ndash;13.4 mm）。</td>
+              <td>较 v0.0.14（+11.4%、浮力 1.44、晃荡 9.7%）大幅改善；v0.0.19 起压力与收敛解相差 0.09&ndash;0.12%（此前 0.9&ndash;1.5%），水下浮力由 0.982&ndash;0.990 提升。</td>
+            </tr>
+            <tr>
+              <th scope="row">液体子步耗时<small>单个子步录制为 CUDA graph</small></th>
+              <td><strong class="best">0.71&ndash;0.94 ms</strong><small>v0.0.19 &middot; 6.6k&ndash;16k 粒子</small></td>
+              <td>1.08&ndash;1.40 ms<small>v0.0.18</small></td>
+              <td>terrain 1.40&rarr;0.81、demo 1.32&rarr;0.94、effects 1.08&rarr;0.71 ms（&minus;29% 至 &minus;42%）：子步内形状距离缓存、收敛的热启动多重网格与第二条 CUDA stream 并行。</td>
             </tr>
             <tr>
               <th scope="row">沙柱坍塌铺展比<small>高宽比 2.5，63k 粒子</small></th>
@@ -584,10 +590,11 @@
       </div>
       <p class="table-note">
         表 3 &middot; 完整复测日志：
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/desktop-5090-solver-accuracy.md">v0.0.16 桌面实验</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/phase16-refsim.md">参考求解器</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/phase15-ops.md">算子专项</a> &middot;
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/CHANGELOG.md#0015---2026-11-29">v0.0.15 液体测量</a>。
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/desktop-5090-solver-accuracy.md">v0.0.16 桌面实验</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/phase16-refsim.md">参考求解器</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/phase15-ops.md">算子专项</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md#0015---2026-11-29">v0.0.15 液体测量</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/liquid-perf-r1.md">v0.0.19 液体求解器</a>。
       </p>
     </section>
 
@@ -595,10 +602,10 @@
     <section id="runtime" class="prose">
       <div class="section-bar">
         <h2>实时帧预算、在线编辑与 GPU 加速</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/raw/release-0.0.15/open720.json">open720.json &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/main/docs/measurements/raw/release-0.0.19/open720.json">open720.json &rarr;</a>
       </div>
       <p>
-        在单张 RTX 5090 Laptop 上，10 个内置世界（包含 373 万三角面的 <code>city</code>、双臂魔方、四足足球场 <code>pitch</code>、水箱、沙坑与爆炸街角）的实时物理与 OptiX 路径追踪稳态中位帧耗时为 16.4&ndash;29.5 ms（34&ndash;61 FPS），热缓存重开 7.9&ndash;13.4 s。
+        在单张 RTX 5090 Laptop 上，10 个内置世界（包含 373 万三角面的 <code>city</code>、双臂魔方、四足足球场 <code>pitch</code>、水箱、沙坑与爆炸街角）的实时物理与 OptiX 路径追踪稳态中位帧耗时为 16.8&ndash;29.2 ms（34&ndash;60 FPS），热缓存重开 8.0&ndash;14.1 s（v0.0.19）。液体求解提速省下的时间交给了画面：在 30 FPS 目标下，<code>terrain</code> 每像素采样数由 1.0&ndash;1.2（v0.0.17）提升到 3.1&ndash;4.1，<code>demo</code> 由 2.4&ndash;2.6 提升到 4.1&ndash;4.7。
       </p>
 
       <!-- Interactive Warm-Orange SVG Chart 2 -->
@@ -632,7 +639,7 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>适用范围与已知局限</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
@@ -649,7 +656,7 @@
         </li>
         <li>
           <strong>液体与弯板近似</strong>
-          <span>全局压力表面浮力目前覆盖单一基本形状，复合碰撞体沿用局部粒子推力；开启表面张力时跳过全局投影；弯板仅绕单轴弯曲，建筑刚体碰撞但不产生结构压溃。</span>
+          <span>自 v0.0.17 起所有刚体都按压力积分受浮力，但进水船体的受力误差仍达 4.6%；溢出的水只铺开到一层粒子厚，水波衰减偏快；开启表面张力时跳过全局投影；弯板仅绕单轴弯曲，建筑刚体碰撞但不产生结构压溃。</span>
         </li>
         <li>
           <strong>实时渲染上限</strong>
@@ -662,7 +669,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>快速复现与引用</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -676,10 +683,10 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/format.md">世界格式</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/robots.md">内置机器人</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/film.md">离线 Cycles</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.16/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/format.md">世界格式</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/robots.md">内置机器人</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/film.md">离线 Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
         <div class="code-col">
@@ -691,7 +698,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.16},
+  version = {0.0.19},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

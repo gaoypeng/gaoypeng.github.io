@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.19 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">v0.0.20 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">A GPU multiphysics simulator in which geometry, materials, mechanisms, rules, and physical laws are executable code&mdash;path-traced live and edited while running through transactional patches.</p>
 
@@ -62,9 +62,10 @@
 
     <div class="action-row">
       <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">Source on GitHub</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">Operators</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">Full Results</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md">Changelog</a>
+      <a class="outline-pill" href="#rigid-sand-v20">v0.0.20 measurements</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">Operators</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">Full Results</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/CHANGELOG.md">Changelog</a>
     </div>
   </header>
 
@@ -273,7 +274,7 @@
     <section id="architecture" class="prose">
       <div class="section-bar">
         <h2>System Architecture</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/architecture.md">docs/architecture.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/architecture.md">docs/architecture.md &rarr;</a>
       </div>
       <p>
         World scripts, imported models, OpenPBR materials, and control rules compile into one <code>World</code> runtime. Each physics frame is captured once as a Warp CUDA graph, while a second CUDA stream overlaps OptiX path tracing of frame <em>t&minus;1</em> with physics frame <em>t</em>. Transactional patches commit or roll back cleanly at frame boundaries.
@@ -291,24 +292,24 @@
           <h3>Unified Code &amp; Material Spec</h3>
           <p>One schema drives OpenPBR shaders alongside density, friction, stiffness, and thermal properties. Concave moving meshes undergo cached CoACD convex decomposition while preserving visual geometry.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/material.py">material.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/geomcode.py">geomcode.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/material.py">material.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/geomcode.py">geomcode.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>Transactional Live Edits &amp; Laws</h3>
           <p>Parameters, rules, and five SymPy-verified GPU law slots apply in place; structural additions build off-thread across frames and migrate poses, velocities, and support forces cleanly.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/transaction.py">transaction.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/laws.py">laws.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/transaction.py">transaction.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/laws.py">laws.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>Overlapped Path Tracing</h3>
           <p>Warp and the native OptiX renderer share one CUDA 13.5 context, choosing wavefront or single-launch path tracing per world with temporal AI denoising and a frame governor; offline mode exports to Cycles.</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/render/renderer.py">renderer.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/governor.py">governor.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/render/renderer.py">renderer.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/governor.py">governor.py</a>
           </div>
         </div>
       </div>
@@ -318,10 +319,10 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>Multiphysics Solvers &amp; Ownership</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
-        Table 1 lists the default numerical backend and code ownership per domain in v0.0.19. Every GPU kernel is written in NVIDIA Warp; worlds can also select Newton VBD/XPBD rigid stepping or maximal-coordinate joints explicitly for ablations.
+        Table 1 lists the default numerical backend for each domain in v0.0.20. Worlds can also select Newton VBD/XPBD rigid stepping or maximal-coordinate joints for comparison.
       </p>
 
       <div class="table-wrap">
@@ -340,6 +341,12 @@
               <td>CWS soft-step TGS<small>Newton narrow phase</small></td>
               <td><span class="owner-label is-cws">CWS</span></td>
               <td>Newton generates contacts; CWS solves mass-splitting Jacobi impulses, 3-DOF patch Coulomb friction, restitution, and load-conditioned stacks (4 refreshes, 32 substeps for free inelastic piles).</td>
+            </tr>
+            <tr>
+              <th scope="row">Ropes &amp; anchored welds</th>
+              <td>CWS rigid joints<small>Warp-parallel sweeps</small></td>
+              <td><span class="owner-label is-cws">CWS</span></td>
+              <td>Eligible mechanisms batch joints with disjoint endpoints in a fixed order. Within each batch a GPU warp solves up to 32 constraints in parallel.</td>
             </tr>
             <tr>
               <th scope="row">Articulated Trees</th>
@@ -363,7 +370,7 @@
               <th scope="row">Sand, Soil &amp; Snow</th>
               <td>CWS Explicit MLS-MPM<small>Drucker&ndash;Prager</small></td>
               <td><span class="owner-label is-cws">CWS</span></td>
-              <td>Fully CUDA-graph capturable; a 25k-particle collapse takes 1.4&ndash;1.9 ms/frame versus 9.3&ndash;9.8 ms/frame for Newton Implicit MPM.</td>
+              <td>On SM90 and newer GPUs, a vector atomic add deposits mass and three momentum components at each grid node. The rigid contact predictor accounts for tangential inertia under Coulomb friction.</td>
             </tr>
             <tr>
               <th scope="row">Clay, Mud &amp; Paste</th>
@@ -398,8 +405,39 @@
     <section id="benchmarks" class="prose">
       <div class="section-bar">
         <h2>Experimental Evaluation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">docs/results.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">docs/results.md &rarr;</a>
       </div>
+      <h3 id="rigid-sand-v20">v0.0.20 &middot; Ropes, welds and sand</h3>
+      <p>The 40-segment rope ran 5.2&times; as fast and the anchored weld lattice 4.8&times; as fast on a desktop RTX 5090. In the bundled sandbox, the median physics frame took 13&ndash;14% less time. City contains no sand and both runs took slightly longer.</p>
+      <div class="table-wrap">
+        <table class="r-table" aria-labelledby="rigid-sand-v20">
+          <thead>
+            <tr><th scope="col">Headless workload</th><th scope="col">v0.0.19</th><th scope="col">v0.0.20</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">40-segment suspended rope, physics frame</th><td>7.614&ndash;7.667 ms</td><td>1.468 ms</td></tr>
+            <tr><th scope="row">67-weld anchored lattice, physics frame</th><td>6.227&ndash;6.262 ms</td><td>1.293&ndash;1.305 ms</td></tr>
+            <tr><th scope="row">202,612 grains, eight particle-to-grid transfers</th><td>2.105&ndash;2.119 ms</td><td>0.676&ndash;0.683 ms</td></tr>
+            <tr><th scope="row">Same sand column, full sand step</th><td>3.413&ndash;3.418 ms</td><td>2.019&ndash;2.022 ms</td></tr>
+            <tr><th scope="row">Bundled sandbox, physics frame (80,848 grains)</th><td>3.123&ndash;3.178 ms</td><td>2.721&ndash;2.726 ms</td></tr>
+            <tr><th scope="row">Bundled city, physics frame (542 rigid bodies)</th><td>2.129&ndash;2.130 ms</td><td>2.144&ndash;2.280 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Each revision ran twice on one desktop RTX 5090 with Warp 1.19.0 and CUDA 12.9. Values span the two run medians, except for particle-to-grid transfer, which uses the fastest of 30 eight-transfer replays per run. The sand column isolates the transfer change. The rope, lattice and bundled worlds use the integrated solver. The sand column also retained its run-out ratio of 0.9882 against the empirical reference at an initial height-to-width ratio of 2.5.</p>
+      <p><strong>Rope shape.</strong> For a rope released from a V, RMS position error against the discrete catenary at 16 s fell from 12.20 to 3.83 mm. The rope and lattice each repeated their final pose and velocity hashes across runs. GPU contact reductions can still vary in order.</p>
+      <p><strong>Settling on sand.</strong> A separate desktop RTX 3090 Ti test measured peak-to-peak sphere height from 5 to 30 s on a 5 cm grid. The 15 kg sphere moved 0.244 mm, down from 12.688 mm. The 0.2 kg sphere held one recorded float32 height throughout, down from a 13.866 mm range. The heavy sphere left an 89.1 mm crater (previously 70.8 mm). An experimental reference is still needed for crater depth.</p>
+      <p><strong>After breakage.</strong> Once a fragment loses its last joint it can settle, sleep and wake on a later force. Full regroup remains opt-in. On the 67-weld fixture, median staged rebuild times fell from 7.55 to 3.95 ms for the trial frame and from 6.33 to 2.65 ms for graph recording. The bundled fracture scene still exceeded 50 ms during regroup.</p>
+      <p><strong>Integration check.</strong> Against upstream commit <code>1d47077</code> after the liquid solver was split into modules, all 252 CPU state arrays across <code>demo</code>, <code>effects</code>, <code>terrain</code> and <code>city</code> matched byte for byte. Recorded events and scene summaries also matched.</p>
+      <p><strong>City overflow.</strong> In the 60 s city overflow test on the same RTX 5090, upstream and v0.0.20 each had a run that lost one of 25,456 water particles. Another v0.0.20 run reached a peak residual street-water speed of 0.02446 m/s against a 0.01 m/s limit. Upstream also exceeded the settling-speed limit on an RTX 3090 Ti.</p>
+      <p><strong>Rendered frames.</strong> At 1280 &times; 720, a desktop RTX 5090 rendered and encoded all ten bundled worlds using an OptiX 9.0 compatibility build. Nine met the frame-time thresholds. Sandbox had a 15.85 ms median and an 84.4 ms worst frame against a 62.5 ms limit. The installed driver could not start the default OptiX 9.1 renderer. <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/release-0.0.20.md">Release verification</a></p>
+      <p class="table-note">Repository measurements and reproduction commands &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/rigid-joints-v19.md">Rigid joints and regroup</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/sand-p2g-v19.md">Particle-to-grid transfer</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/sand-contact-v19.md">Settling on sand</a>
+      </p>
+
+      <h3>Cross-engine benchmarks</h3>
       <p>
         We benchmark seven rigid-body simulator configurations across 16 analytical mechanics cases (25 closed-form quantities) and five 60 s stability stacks, alongside paired v0.0.15&ndash;v0.0.16 operator evaluations against specialized reference engines, plus the v0.0.19 liquid-solver study. Use the top-right buttons on any figure to toggle raw data tables or export SVG.
       </p>
@@ -639,7 +677,7 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>Scope &amp; Known Limitations</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
@@ -653,6 +691,10 @@
         <li>
           <strong>Contact &amp; deformable limits</strong>
           <span>Default rigid piles allow small transient corner overlap (1.8&ndash;3.1 mm) unless an explicit 0.5 mm surface offset is enabled; cloth&ndash;sphere penalty contact permits minor penetration (&minus;4.2 mm); very large piles run slower than Newton VBD and GPU runs are not bit-identical.</span>
+        </li>
+        <li>
+          <strong>Granular coupling</strong>
+          <span>Sand exchanges forces with rigid bodies. Coupling to liquid, cloth, soft bodies and gas, rule access to grains, and direct sensing of sand remain open.</span>
         </li>
         <li>
           <strong>Liquid &amp; bending plates</strong>
@@ -669,7 +711,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>Reproducibility &amp; Citation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -683,9 +725,9 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/format.md">World format</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/robots.md">Robots as code</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/film.md">Offline Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/format.md">World format</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/robots.md">Robots as code</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/film.md">Offline Cycles</a>
             <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
@@ -698,7 +740,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.19},
+  version = {0.0.20},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

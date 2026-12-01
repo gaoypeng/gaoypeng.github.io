@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.19 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">v0.0.20 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">以代码定义几何、材质、机构与物理定律，在单一 GPU 进程内耦合推进多物理场与实时路径追踪，并允许自然语言补丁在线修改运行中的世界。</p>
 
@@ -62,9 +62,10 @@
 
     <div class="action-row">
       <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">GitHub 源码</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">算子清单</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">完整实验报告</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/CHANGELOG.md">更新日志</a>
+      <a class="outline-pill" href="#rigid-sand-v20">v0.0.20 实验结果</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">算子清单</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">完整实验报告</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/CHANGELOG.md">更新日志</a>
     </div>
   </header>
 
@@ -273,7 +274,7 @@
     <section id="architecture" class="prose">
       <div class="section-bar">
         <h2>系统架构</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/architecture.md">docs/architecture.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/architecture.md">docs/architecture.md &rarr;</a>
       </div>
       <p>
         所有世界脚本、导入模型、OpenPBR 材质与控制规则编译为单一 <code>World</code> 运行时。单帧多物理步进录制为 Warp CUDA 计算图复用执行；第二条 CUDA 流并行绘制上一帧状态；自然语言补丁通过检查点与帧边界热切换实现原子提交或回滚。
@@ -291,24 +292,24 @@
           <h3>统一代码与材质表征</h3>
           <p>同一份描述同时驱动 OpenPBR 着色器与密度、摩擦、热学参数；动态凹形网格自动做缓存化 CoACD 凸分解，渲染保留原始高精网格。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/material.py">material.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/geomcode.py">geomcode.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/material.py">material.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/geomcode.py">geomcode.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>事务性热更新与定律槽</h3>
           <p>参数、规则与 5 类经 SymPy 校验的 GPU 定律槽原地生效；增删实体在后台分帧构建并于帧边界无损迁移位姿、速度与支撑力。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/transaction.py">transaction.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/laws.py">laws.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/transaction.py">transaction.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/laws.py">laws.py</a>
           </div>
         </div>
         <div class="pillar-item">
           <h3>双流重叠实时路径追踪</h3>
           <p>Warp 与原生 OptiX 共享单一 CUDA 13.5 环境，按场景自动选用波前或单次启动内核，辅以时域 AI 降噪与帧率调度；离线导出至 Cycles。</p>
           <div class="refs">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/render/renderer.py">renderer.py</a> &middot;
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/cws/governor.py">governor.py</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/render/renderer.py">renderer.py</a> &middot;
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/cws/governor.py">governor.py</a>
           </div>
         </div>
       </div>
@@ -318,10 +319,10 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>多物理求解器与开源分工</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
-        表 1 列出 v0.0.19 默认路径下各物理域及渲染模块的求解归属。所有 GPU 内核基于 NVIDIA Warp 编写；同一世界亦可显式切换 Newton VBD / XPBD 刚体或最大坐标关节用于消融对比。
+        表 1 列出 v0.0.20 各物理域默认使用的求解器。世界也可显式选择 Newton VBD / XPBD 刚体步进或最大坐标关节进行对比。
       </p>
 
       <div class="table-wrap">
@@ -340,6 +341,12 @@
               <td>CWS soft-step TGS<small>Newton 窄相碰撞</small></td>
               <td><span class="owner-label is-cws">CWS 自研</span></td>
               <td>Newton 生成接触点，CWS 求解质量分裂 Jacobi 冲量、3-DOF 面片库仑摩擦、恢复系数与载荷调节；自由堆积默认每帧 4 次刷新、32 子步。</td>
+            </tr>
+            <tr>
+              <th scope="row">绳索与锚固焊接结构</th>
+              <td>CWS 刚体关节<small>线程束并行迭代</small></td>
+              <td><span class="owner-label is-cws">CWS 自研</span></td>
+              <td>对于适用的机构，求解器以固定顺序将不共享端点的关节编为一批。一个 GPU 线程束在批内并行解最多 32 个约束。</td>
             </tr>
             <tr>
               <th scope="row">关节树与机器人</th>
@@ -363,7 +370,7 @@
               <th scope="row">沙、土与雪</th>
               <td>CWS 显式 MLS-MPM<small>Drucker&ndash;Prager</small></td>
               <td><span class="owner-label is-cws">CWS 自研</span></td>
-              <td>可完整录入单帧 CUDA 图；2.5 万粒子沙柱坍塌 1.4&ndash;1.9 ms/帧（Newton 隐式 MPM 为 9.3&ndash;9.8 ms/帧）。</td>
+              <td>在 SM90 及更新架构的 GPU 上，一条向量原子加指令向每个网格节点累加质量及三个方向的动量。沙床与刚体的接触预测计入库仑摩擦下的切向惯性。</td>
             </tr>
             <tr>
               <th scope="row">黏土与泥浆</th>
@@ -397,9 +404,40 @@
     <!-- 5. Quantitative Benchmarks -->
     <section id="benchmarks" class="prose">
       <div class="section-bar">
-        <h2>跨引擎精度对比</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/results.md">docs/results.md &rarr;</a>
+        <h2>实验结果</h2>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">docs/results.md &rarr;</a>
       </div>
+      <h3 id="rigid-sand-v20">v0.0.20 &middot; 绳索、焊接结构与沙子</h3>
+      <p>在桌面 RTX 5090 上，40 段悬绳的物理步进提速至约 5.2 倍，锚固焊接结构约 4.8 倍。内置沙盒的物理帧耗时中位数缩短了 13&ndash;14%。内置城市场景没有沙子，两次复测均略慢。</p>
+      <div class="table-wrap">
+        <table class="r-table" aria-labelledby="rigid-sand-v20">
+          <thead>
+            <tr><th scope="col">无渲染测试场景</th><th scope="col">v0.0.19</th><th scope="col">v0.0.20</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">40 段悬绳，整帧物理</th><td>7.614&ndash;7.667 ms</td><td>1.468 ms</td></tr>
+            <tr><th scope="row">67 个焊点的锚固结构，整帧物理</th><td>6.227&ndash;6.262 ms</td><td>1.293&ndash;1.305 ms</td></tr>
+            <tr><th scope="row">202,612 颗沙粒，8 次粒子到网格传输</th><td>2.105&ndash;2.119 ms</td><td>0.676&ndash;0.683 ms</td></tr>
+            <tr><th scope="row">同一沙柱，完整沙子步进</th><td>3.413&ndash;3.418 ms</td><td>2.019&ndash;2.022 ms</td></tr>
+            <tr><th scope="row">内置 sandbox，整帧物理（80,848 颗沙粒）</th><td>3.123&ndash;3.178 ms</td><td>2.721&ndash;2.726 ms</td></tr>
+            <tr><th scope="row">内置 city，整帧物理（542 个刚体）</th><td>2.129&ndash;2.130 ms</td><td>2.144&ndash;2.280 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">各版本在同一张桌面 RTX 5090 上各跑两次，使用 Warp 1.19.0 和 CUDA 12.9。表中范围来自两次运行的中位数；粒子到网格一项每次重放 30 组，每组 8 次传输，取最快一组。沙柱单独测量传输改动，绳索、焊接结构和内置世界使用整合后的求解器。初始高宽比为 2.5 的沙柱在两种传输路径下得到相同的铺展距离，均为经验参考值的 0.9882 倍。</p>
+      <p><strong>绳形精度。</strong> 从 V 形释放绳索，16 秒时各节点相对离散悬链线的均方根位置误差由 12.20 降至 3.83 mm。绳索和焊接结构各自复测得到相同的末帧位姿与速度哈希。GPU 接触力归约的顺序仍可能变化。</p>
+      <p><strong>球在沙床上的稳定性。</strong> 另一组实验在桌面 RTX 3090 Ti 上使用 5 cm 网格，逐帧取第 5 至 30 秒的球心高度。15 kg 球的最高与最低点之差从 12.688 降至 0.244 mm；0.2 kg 球原先变化 13.866 mm，改动后整个区间记录到同一个 float32 高度值。重球留下的凹坑从 70.8 加深至 89.1 mm，坑深的绝对精度仍缺少实验参照。</p>
+      <p><strong>断裂后。</strong> 碎块失去最后一个关节后可以落地休眠，再次受力时会唤醒。完整重分组仍需手动启用。在 67 焊点场景中，分阶段重建的试运行帧耗时中位数由 7.55 降至 3.95 ms，计算图录制由 6.33 降至 2.65 ms。内置断裂场景完整重分组时仍有超过 50 ms 的帧。</p>
+      <p><strong>合并回归。</strong> 以上游液体求解器完成模块拆分后的提交 <code>1d47077</code> 为基准，<code>demo</code>、<code>effects</code>、<code>terrain</code> 和 <code>city</code> 四个世界共 252 个 CPU 状态数组逐字节一致，记录的事件和场景摘要也一致。</p>
+      <p><strong>城市溢水。</strong> 同一张 RTX 5090 上的 60 秒城市溢水测试中，上游与 v0.0.20 都有过 25,456 颗水粒中漏出 1 颗的运行。另一次 v0.0.20 运行中，街面积水的最大残余速度为 0.02446 m/s，超过 0.01 m/s 门槛。上游在 RTX 3090 Ti 上也复现了速度超限。</p>
+      <p><strong>渲染帧耗时。</strong> 在桌面 RTX 5090 上，OptiX 9.0 兼容构建以 1280 &times; 720 完成了全部 10 个内置世界的渲染与编码，其中 9 个达到帧耗时门槛。沙盒的中位帧耗时为 15.85 ms，最慢帧为 84.4 ms，超过 62.5 ms 上限。本机驱动未能启动项目默认的 OptiX 9.1 渲染器。 <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/release-0.0.20.md">发布验证记录</a></p>
+      <p class="table-note">项目仓库中的实验记录与复现命令 &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/rigid-joints-v19.md">刚体关节与断裂重分组</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/sand-p2g-v19.md">沙粒到网格传输</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/measurements/sand-contact-v19.md">沙床支撑稳定性</a>
+      </p>
+
+      <h3>跨引擎对照</h3>
       <p>
         我们在 16 项刚体解析力学基准（共 25 个闭式物理量）及 5 组 60 s 高危堆叠上对比了 7 套仿真配置，并在 v0.0.15&ndash;v0.0.16 对刚体堆积、关节链、悬挂布料、静水柱、沙柱与热烟羽完成了与专业参考引擎的配对复测，并加入 v0.0.19 液体求解器专项。点击图表右上角可随时切换原始数据表或导出矢量 SVG。
       </p>
@@ -639,7 +677,7 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>适用范围与已知局限</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
@@ -653,6 +691,10 @@
         <li>
           <strong>接触与变形取舍</strong>
           <span>默认刚体堆积允许毫米级瞬态角点穿透（1.8&ndash;3.1 mm），需显式启用 0.5 mm 偏移方可达到 0.00 mm；布球罚式接触存在少量穿入（&minus;4.2 mm）；超大规模刚体堆吞吐慢于 Newton VBD，GPU 路径不保证逐位复现。</span>
+        </li>
+        <li>
+          <strong>沙子的耦合范围</strong>
+          <span>沙子与刚体双向传力。与液体、布料、软体和气体的耦合，以及规则读写沙粒和传感器直接测量沙子，仍待实现。</span>
         </li>
         <li>
           <strong>液体与弯板近似</strong>
@@ -669,7 +711,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>快速复现与引用</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -683,9 +725,9 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/format.md">世界格式</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/robots.md">内置机器人</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/film.md">离线 Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/format.md">世界格式</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/robots.md">内置机器人</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/film.md">离线 Cycles</a>
             <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
@@ -698,7 +740,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.19},
+  version = {0.0.20},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

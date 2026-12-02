@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.20 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">Stable release v0.0.24 &middot; 2026-12-01 &middot; GPU Multiphysics Research &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">A GPU multiphysics simulator in which geometry, materials, mechanisms, rules, and physical laws are executable code&mdash;path-traced live and edited while running through transactional patches.</p>
 
@@ -61,11 +61,11 @@
     </div>
 
     <div class="action-row">
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">Source on GitHub</a>
-      <a class="outline-pill" href="#rigid-sand-v20">v0.0.20 measurements</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">Operators</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">Full Results</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/CHANGELOG.md">Changelog</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">Repository (access required)</a>
+      <a class="outline-pill" href="#folded-fabric">Three-GPU measurements</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/8f069c1399e29d750e9a01a7e23cc3335e7e6f3c/docs/operators.md#operator-coverage-gaps">Operators</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/results.md">Full Results</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/CHANGELOG.md">Changelog</a>
     </div>
   </header>
 
@@ -319,7 +319,7 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>Multiphysics Solvers &amp; Ownership</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
         Table 1 lists the default numerical backend for each domain in v0.0.20. Worlds can also select Newton VBD/XPBD rigid stepping or maximal-coordinate joints for comparison.
@@ -405,8 +405,31 @@
     <section id="benchmarks" class="prose">
       <div class="section-bar">
         <h2>Experimental Evaluation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">docs/results.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/results.md">docs/results.md &rarr;</a>
       </div>
+      <h3 id="folded-fabric">main &middot; Sand on folded fabric and operator frame times</h3>
+      <p>A sand grain at a fold could clear one triangle and still overlap its neighbor. The solver now checks neighboring cloth faces and keeps the original contact impulse. In a 749-grain hammock, 11 baseline runs recorded up to 278 µm of overlap for coarse grains and 249 µm for fine grains. Across 20 runs of the corrected solver, the maxima were 0.149 µm and 0.130 µm over 180 frames per run.</p>
+      <div class="table-wrap">
+        <table class="r-table" aria-labelledby="folded-fabric">
+          <thead>
+            <tr><th scope="col">Workload</th><th scope="col">RTX 5090 A</th><th scope="col">RTX 5090 B</th><th scope="col">RTX 3090 Ti</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">4,288 grains on overlapping sand grids</th><td>−28.3%</td><td>−28.3%</td><td>−37.4%</td></tr>
+            <tr><th scope="row">40-segment rope, one fixed end</th><td>−20.5%</td><td>−20.8%</td><td>−8.8%</td></tr>
+            <tr><th scope="row">Sandbox physics and 640 × 480 camera</th><td>−10.8%</td><td>−11.8%</td><td>−8.3%</td></tr>
+            <tr><th scope="row">16,384 grains on moving fabric</th><td>+4.7%</td><td>+5.3%</td><td>+2.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Median paired change in frame time from main <code>03e1895</code> to <code>0749c29</code>, measured over 16 blocks of 10 frames per GPU after warmup. Negative values indicate shorter frames. The faster neighbor search cut loaded-fabric time by a further 4.7–7.2% against the first corrected solver at the same precision.</p>
+      <p>Across ten two-face folds, 2,882 of 64,949 trajectories previously overlapped the fabric by more than 0.1 mm. All cleared that threshold after the correction and their outgoing velocities matched bit for bit. At a three-wall corner only one of three probes cleared all walls on the correct side. Peak fracture frames still reached 51.6–77.9 ms against a 50 ms target, so regrouping stays opt-in.</p>
+      <p>The full suite passed all 473 cases, and 576 CPU snapshot arrays from ten worlds matched the baseline byte for byte. The long suite passed 65 of 66 cases. The cube’s maximum seat correction remained at 1.715 mm against its 1.2 mm limit.</p>
+      <p class="table-note">
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/dda02c1f3f522c2edbfe73883deda1eb0125c437/docs/measurements/material-fold-accuracy.md">Measurement report</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/dda02c1f3f522c2edbfe73883deda1eb0125c437/docs/measurements/raw/material-fold-accuracy.json">Per-GPU data</a> &middot; Repository access required
+      </p>
+
       <h3 id="rigid-sand-v20">v0.0.20 &middot; Ropes, welds and sand</h3>
       <p>The 40-segment rope ran 5.2&times; as fast and the anchored weld lattice 4.8&times; as fast on a desktop RTX 5090. In the bundled sandbox, the median physics frame took 13&ndash;14% less time. City contains no sand and both runs took slightly longer.</p>
       <div class="table-wrap">
@@ -677,12 +700,12 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>Scope &amp; Known Limitations</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
           <strong>Single-world &amp; platform</strong>
-          <span>Targets one large interactive world rather than batched multi-environment RL rollouts or differentiable simulation. GPU rendering is validated on single-card NVIDIA RTX under WSL2; CPU-only mode runs headless rigid scenes.</span>
+          <span>CWS simulates one interactive world at a time. GPU rendering has been tested on individual NVIDIA RTX cards under WSL2. Headless CPU mode also supports cloth, soft bodies, liquid and sand at lower speeds.</span>
         </li>
         <li>
           <strong>Editable law boundary</strong>
@@ -694,7 +717,7 @@
         </li>
         <li>
           <strong>Granular coupling</strong>
-          <span>Sand exchanges forces with rigid bodies. Coupling to liquid, cloth, soft bodies and gas, rule access to grains, and direct sensing of sand remain open.</span>
+          <span>Explicit sand exchanges impulses with rigid bodies and moving cloth. Rules can measure regional mass and centre of mass, and sensors can report loads on a rigid body or sample a named sand surface by camera or lidar. Sand coupling with liquid, soft bodies and gas remains open.</span>
         </li>
         <li>
           <strong>Liquid &amp; bending plates</strong>
@@ -711,7 +734,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>Reproducibility &amp; Citation</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -725,9 +748,9 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/format.md">World format</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/robots.md">Robots as code</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/film.md">Offline Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/format.md">World format</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/robots.md">Robots as code</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/film.md">Offline Cycles</a>
             <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
@@ -740,7 +763,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.20},
+  version = {0.0.24},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

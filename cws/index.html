@@ -44,7 +44,7 @@
   </div>
 
   <header class="article-head">
-    <div class="article-meta">v0.0.20 &middot; 2026-11-30 &middot; Open-Source Research Project &middot; Apache-2.0</div>
+    <div class="article-meta">正式版 v0.0.24 &middot; 2026-12-01 &middot; GPU 多物理仿真研究 &middot; Apache-2.0</div>
     <h1>Code World Simulator</h1>
     <p class="lede">以代码定义几何、材质、机构与物理定律，在单一 GPU 进程内耦合推进多物理场与实时路径追踪，并允许自然语言补丁在线修改运行中的世界。</p>
 
@@ -61,11 +61,11 @@
     </div>
 
     <div class="action-row">
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">GitHub 源码</a>
-      <a class="outline-pill" href="#rigid-sand-v20">v0.0.20 实验结果</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">算子清单</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">完整实验报告</a>
-      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/CHANGELOG.md">更新日志</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator">GitHub 仓库（需访问权限）</a>
+      <a class="outline-pill" href="#folded-fabric">三卡算子实测</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/8f069c1399e29d750e9a01a7e23cc3335e7e6f3c/docs/operators.md#operator-coverage-gaps">算子清单</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/results.md">完整实验报告</a>
+      <a class="outline-pill" href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/CHANGELOG.md">更新日志</a>
     </div>
   </header>
 
@@ -319,7 +319,7 @@
     <section id="solvers" class="prose">
       <div class="section-bar">
         <h2>多物理求解器与开源分工</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/operators.md">docs/operators.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/operators.md">docs/operators.md &rarr;</a>
       </div>
       <p>
         表 1 列出 v0.0.20 各物理域默认使用的求解器。世界也可显式选择 Newton VBD / XPBD 刚体步进或最大坐标关节进行对比。
@@ -405,8 +405,31 @@
     <section id="benchmarks" class="prose">
       <div class="section-bar">
         <h2>实验结果</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/results.md">docs/results.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/results.md">docs/results.md &rarr;</a>
       </div>
+      <h3 id="folded-fabric">main &middot; 折叠布面上的沙粒与算子帧耗时</h3>
+      <p>沙粒落在折痕处时，即使与一个三角面保持了一个半径的距离，也可能嵌进相邻面。求解器现在检查相邻布面，并保留原有接触冲量。在 749 颗沙粒的吊床中，11 次基线实验测得粗、细沙粒的最大穿入深度分别为 278 和 249 微米。修正后三张显卡共复测 20 次，每次 180 帧，最大值分别为 0.149 和 0.130 微米。</p>
+      <div class="table-wrap">
+        <table class="r-table" aria-labelledby="folded-fabric">
+          <thead>
+            <tr><th scope="col">测试场景</th><th scope="col">RTX 5090 A</th><th scope="col">RTX 5090 B</th><th scope="col">RTX 3090 Ti</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">重叠沙网格，4,288 颗沙粒</th><td>−28.3%</td><td>−28.3%</td><td>−37.4%</td></tr>
+            <tr><th scope="row">单端固定的 40 段绳索</th><td>−20.5%</td><td>−20.8%</td><td>−8.8%</td></tr>
+            <tr><th scope="row">沙盒物理与 640 × 480 相机</th><td>−10.8%</td><td>−11.8%</td><td>−8.3%</td></tr>
+            <tr><th scope="row">运动布面承载 16,384 颗沙粒</th><td>+4.7%</td><td>+5.3%</td><td>+2.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">表中为 main 从 <code>03e1895</code> 到 <code>0749c29</code> 的配对帧耗时变化中位数。每张卡预热后测量 16 组，每组 10 帧，负值表示耗时减少。在同样精度下，新的邻面查询让满载布面比第一版修正再快 4.7%–7.2%。</p>
+      <p>十种双面折角的 64,949 条轨迹中，穿入超过 0.1 毫米的轨迹从 2,882 条降至零，输出速度逐位一致。三面直角的三个探针中只有一个在三面各自正确的一侧留足了间隙。三张卡的断裂帧峰值仍达 51.6–77.9 毫秒，高于 50 毫秒目标，断裂重分组仍需手动启用。</p>
+      <p>完整回归通过了全部 473 项，10 个内置世界的 576 个 CPU 状态数组与基线逐字节一致。长测通过 65/66 项，魔方定位修正最大值仍为 1.715 毫米，高于 1.2 毫米阈值。</p>
+      <p class="table-note">
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/dda02c1f3f522c2edbfe73883deda1eb0125c437/docs/measurements/material-fold-accuracy.md">测量报告</a> &middot;
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/dda02c1f3f522c2edbfe73883deda1eb0125c437/docs/measurements/raw/material-fold-accuracy.json">各卡原始数据</a> &middot; 仓库内资料需访问权限
+      </p>
+
       <h3 id="rigid-sand-v20">v0.0.20 &middot; 绳索、焊接结构与沙子</h3>
       <p>在桌面 RTX 5090 上，40 段悬绳的物理步进提速至约 5.2 倍，锚固焊接结构约 4.8 倍。内置沙盒的物理帧耗时中位数缩短了 13&ndash;14%。内置城市场景没有沙子，两次复测均略慢。</p>
       <div class="table-wrap">
@@ -677,12 +700,12 @@
     <section id="limitations" class="prose">
       <div class="section-bar">
         <h2>适用范围与已知局限</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/limitations.md">docs/limitations.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/limitations.md">docs/limitations.md &rarr;</a>
       </div>
       <ul class="row-list">
         <li>
           <strong>单世界与平台边界</strong>
-          <span>面向单一大型交互式世界而非数千并行环境的批量 RL 训练，目前不支持可微仿真；GPU 渲染实测集中于单张 NVIDIA RTX（WSL2），无 GPU 时仅支持无界面 CPU 刚体模式。</span>
+          <span>CWS 每次模拟一个交互世界。GPU 渲染已在 WSL2 环境下的单张 NVIDIA RTX 显卡上测试。无界面的 CPU 模式也支持布料、软体、液体和沙子，运行速度较低。</span>
         </li>
         <li>
           <strong>定律可替换边界</strong>
@@ -694,7 +717,7 @@
         </li>
         <li>
           <strong>沙子的耦合范围</strong>
-          <span>沙子与刚体双向传力。与液体、布料、软体和气体的耦合，以及规则读写沙粒和传感器直接测量沙子，仍待实现。</span>
+          <span>显式沙粒可与刚体及运动布面交换冲量。规则可以测量区域内沙子的质量和质心，传感器可以读取沙子施加在刚体上的载荷，相机与激光雷达可以观测指定沙面。沙子与液体、软体和气体的耦合仍待实现。</span>
         </li>
         <li>
           <strong>液体与弯板近似</strong>
@@ -711,7 +734,7 @@
     <section id="code" class="prose">
       <div class="section-bar">
         <h2>快速复现与引用</h2>
-        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/INSTALL.md">INSTALL.md &rarr;</a>
+        <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/INSTALL.md">INSTALL.md &rarr;</a>
       </div>
       <div class="code-grid">
         <div class="code-col">
@@ -725,9 +748,9 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
 ./run.sh --world worlds/city.cws.json</code></pre>
           </div>
           <div class="doc-row">
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/format.md">世界格式</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/robots.md">内置机器人</a>
-            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.20/docs/film.md">离线 Cycles</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/format.md">世界格式</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/robots.md">内置机器人</a>
+            <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.24/docs/film.md">离线 Cycles</a>
             <a href="https://github.com/gaoypeng/CodeWorldSimulator/blob/v0.0.19/docs/measurements/raw/release-0.0.16/desktop-cu129.json">v0.0.16 JSON</a>
           </div>
         </div>
@@ -740,7 +763,7 @@ cws/render/build.sh &amp;&amp; python scripts/check_env.py
   title = {Code World Simulator (CWS): A Code-Defined,
            Live-Editable GPU Multiphysics Simulator},
   year = {2026},
-  version = {0.0.20},
+  version = {0.0.24},
   url = {https://github.com/gaoypeng/CodeWorldSimulator}
 }</code></pre>
           </div>

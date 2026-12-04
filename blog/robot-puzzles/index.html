@@ -1,0 +1,84 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Two robot arms, three twisty puzzles | Yipeng Gao</title>
+    <meta name="author" content="Yipeng Gao">
+    <meta name="description" content="Two UR5e arms solve a 3x3 cube, a 5x5 cube and a Pyraminx inside Code World Simulator, where every grip and turn comes from contact friction.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css?v=20261016">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>">
+    <style>
+      .post { max-width: 800px; margin: 0 auto; padding: 20px; }
+      .post p { font-size: 15px; line-height: 1.65; }
+      .post .meta { color: #777; font-size: 14px; margin-top: -6px; }
+      .post .back { font-size: 14px; }
+      .post figure { margin: 28px 0; }
+      .post video { width: 100%; border-radius: 6px; background: #000; display: block; }
+      .post figcaption { font-size: 14px; color: #555; line-height: 1.55; margin-top: 8px; }
+      .post figcaption strong { color: #222; }
+      .post code { font-size: 13px; background: #f3f3f3; padding: 1px 4px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <div class="post">
+      <p class="back"><a href="../../index.html">&larr; Yipeng Gao</a> &nbsp;/&nbsp; <a href="../index.html">Blog</a></p>
+      <h1 style="font-weight:400;font-size:30px;margin-bottom:8px;">Two robot arms, three twisty puzzles</h1>
+      <p class="meta">December 4, 2026 &middot; <a href="../../cws/en.html">Code World Simulator</a></p>
+
+      <p>
+        In <a href="../../cws/en.html">Code World Simulator</a> (CWS), a world is code: the room, the two UR5e arms,
+        the grippers and the puzzle are all written as programs, and the physics engine computes what happens when
+        they touch. Nothing in these clips is keyframed. The controllers only set joint targets for the arms; every
+        grip, hand-off and layer turn has to be carried by contact friction between the finger pads and the puzzle's
+        pieces, and the turn only counts if the pieces actually rotate and settle into place.
+      </p>
+      <p>
+        Below are the puzzles we have built so far, from the first working 3&times;3 to a 5&times;5 cube and a Pyraminx.
+      </p>
+
+      <figure>
+        <video controls muted playsinline preload="metadata" poster="media/cube3.jpg" src="media/cube3.mp4"></video>
+        <figcaption>
+          <strong>3&times;3&times;3 cube.</strong> One arm holds the cube while the other grips a layer and turns it,
+          then they trade roles. The cube is 27 rigid bodies on hinges with detents. Ten scramble turns are undone
+          and all 54 stickers return to their faces. Most of the clip is sped up; the overlay shows the speed, the
+          turns made and the stickers already on their face.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <video controls muted playsinline preload="metadata" poster="media/cube5.jpg" src="media/cube5.mp4"></video>
+        <figcaption>
+          <strong>5&times;5&times;5 cube.</strong> The same two arms and grippers on a cube with many more pieces.
+          The run ends with every face back to a single colour.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <video controls muted playsinline preload="metadata" poster="media/pyraminx.jpg" src="media/pyraminx.mp4"></video>
+        <figcaption>
+          <strong>Pyraminx.</strong> A tetrahedral puzzle has no pair of parallel faces to squeeze, so the
+          hands use an indexed grasp with pins instead of flat pads. Ten turns, then solved; the inset
+          shows the whole work cell.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <video controls muted playsinline preload="metadata" poster="media/cube3-first.jpg" src="media/cube3-first.mp4"></video>
+        <figcaption>
+          <strong>Where it started: the first full solve.</strong> An earlier build of the 3&times;3 world, with the
+          earlier arm model and a wide camera, in simulated time. The overlay lists the turns as they are made
+          (L2 F U&prime; R2 B D&prime; L&prime; F2 U R&prime;) and the sticker count climbing to 54 / 54.
+        </figcaption>
+      </figure>
+
+      <p>
+        The puzzles are a good test for a physics engine because they leave no room for cheating: a grip that slips a
+        few degrees misaligns a layer, a hinge that does not settle jams the next turn, and the result is easy to
+        check by counting stickers. More about the engine, its solvers and benchmarks is on the
+        <a href="../../cws/en.html">CWS project page</a>.
+      </p>
+    </div>
+  </body>
+</html>

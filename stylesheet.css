@@ -414,3 +414,61 @@ a.org-name:focus {
     scroll-behavior: auto;
   }
 }
+
+/* ===== Footer ===== */
+footer {
+  padding: 32px 20px 40px;
+  text-align: center;
+}
+
+footer p {
+  margin: 4px 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* EB Garamond Italic, SIL Open Font License */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/eb-garamond-italic.woff2) format('woff2');
+}
+
+footer .belief {
+  margin: 0 0 18px;
+  color: #333;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.belief cite {
+  display: block;
+  margin-top: 2px;
+  color: #777;
+  font-size: 16px;
+}
+
+.globe {
+  width: 144px;
+  height: 144px;  /* reserve the space so the page does not jump */
+  margin: 0 auto 18px;
+}
+
+/* flat gray globe: recolor the map only, so visitor dots keep their color */
+.globe .mmvst_map_f,
+.globe .mmvst_map_b {
+  filter: grayscale(1) brightness(0.95);
+}
+
+.globe .mmvst_ref_top,  /* glossy highlight */
+.globe .mmvst_bottom_shadow {
+  display: none !important;
+}
+
+.globe .mmvstarker {
+  fill: #1772d0;
+  stroke: #fff;
+}

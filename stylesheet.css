@@ -175,6 +175,25 @@ span.highlight {
   display: block;
 }
 
+/* small logo before an organization name; .org keeps it on the same line as the first word */
+.org {
+  white-space: nowrap;
+}
+
+.org-logo {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -3px;
+}
+
+/* the interlocking SC is taller than wide; keep its proportions */
+.org-logo-usc {
+  width: auto;
+  border-radius: 0;
+}
+
 /* ===== Header social links (icon + label) ===== */
 .social-links {
   line-height: 1.9;
@@ -221,6 +240,8 @@ span.highlight {
   margin-left: 10px;
 }
 
+.icon-email { color: #181717; }
+.icon-scholar { color: #4285f4; }
 .icon-github { color: #181717; }
 .icon-x { color: #000000; }
 .icon-linkedin { color: #0a66c2; }
@@ -230,6 +251,8 @@ span.highlight {
   opacity: 0.65;
 }
 
+.icon-email:hover, .icon-email:focus { color: #181717; }
+.icon-scholar:hover, .icon-scholar:focus { color: #4285f4; }
 .icon-github:hover, .icon-github:focus { color: #181717; }
 .icon-x:hover, .icon-x:focus { color: #000000; }
 .icon-linkedin:hover, .icon-linkedin:focus { color: #0a66c2; }
@@ -254,10 +277,6 @@ span.highlight {
   .tab-content td:first-child { width: 44% !important; }
   .tab-content td:nth-child(2) { width: 56% !important; }
   .tab-content img { width: 100% !important; height: auto; }
-
-  /* ---- Experience: keep description | logo side by side ---- */
-  .exp-table td { padding: 10px 6px !important; }
-  .exp-table td img { width: 100% !important; height: auto; }
 }
 
 .paper-resources {
@@ -283,4 +302,115 @@ span.highlight {
   width: auto !important;
   height: 20px;
   vertical-align: middle;
+}
+
+/* ===== Carousels (Experience, Awards & Service): three per page, two on phones ===== */
+.carousel {
+  padding: 20px;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  width: 0;
+  min-width: 100%;  /* don't let the cards widen the surrounding table */
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track li {
+  flex: 0 0 calc(100% / 3);
+  box-sizing: border-box;
+  padding: 0 6px;
+  text-align: center;
+  line-height: 1.55;
+}
+
+.track li:nth-child(3n + 1) {
+  scroll-snap-align: start;
+}
+
+.track img {
+  display: block;
+  width: 88px;
+  height: 66px;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}
+
+/* conference logos include the name, so they get a wider box */
+.track img.wordmark {
+  width: 150px;
+  max-width: 100%;
+}
+
+.when {
+  color: #777;
+  font-size: 13px;
+}
+
+.org-name {
+  display: block;
+  color: #111;
+  font-weight: 700;
+}
+
+a.org-name:hover,
+a.org-name:focus {
+  color: #f09228;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* the button is larger than the dot so it is easy to hit */
+.dots button {
+  width: 24px;
+  height: 24px;
+  padding: 8px;
+  border: 0;
+  background: #c9cdd2;
+  background-clip: content-box;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dots button:hover {
+  background-color: #8d949c;
+}
+
+.dots button[aria-current="true"] {
+  background-color: #1772d0;
+}
+
+@media screen and (max-width: 700px) {
+  .track li {
+    flex-basis: 50%;
+  }
+
+  .track li:nth-child(n) {
+    scroll-snap-align: none;
+  }
+
+  .track li:nth-child(2n + 1) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
 }

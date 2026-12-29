@@ -25,8 +25,8 @@ def hashes():
 
 
 def sample(entropy):
-    # Every earlier tabletop experiment used seeds below 100,000.
-    return random.Random(entropy).sample(range(1000000, 1000000000), 100)
+    # Keep this test disjoint from V1.1 and any standalone fresh batches.
+    return random.Random(entropy).sample(range(2000000000, 3000000000), 100)
 
 
 def read():

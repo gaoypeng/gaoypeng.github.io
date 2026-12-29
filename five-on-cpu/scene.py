@@ -1,5 +1,6 @@
 """Parametric MuJoCo test fixtures. Lengths in mm until XML serialization."""
 
+import colorsys
 import numpy as np
 
 TASKS = ["jepa", "tracking", "cube", "marker", "airpods"]
@@ -61,7 +62,22 @@ def robot(i):
     return s + "</body>", acts
 
 
+def paints(rng, n):
+    # Separate hue bands, fresh saturation and brightness for every object.
+    hues = (rng.random() + (rng.permutation(n) + rng.uniform(-0.16, 0.16, n)) / n) % 1
+    return [
+        tuple(
+            round(255 * c)
+            for c in colorsys.hsv_to_rgb(
+                h, rng.uniform(0.81, 0.96), rng.uniform(0.78, 0.97)
+            )
+        )
+        for h in hues
+    ]
+
+
 def letters(rng, track, scale):
+    colors = paints(rng, 4)
     s = ""
     # Bounding box 44 x 54. Stroke blocks are the contact surfaces.
     shapes = [
@@ -80,12 +96,12 @@ def letters(rng, track, scale):
             a = rng.uniform(-0.36, 0.36) * scale
         s += free(name, x, y, 7.05, a)
         for u, v, w, h in parts:
-            s += geom((u, v, 0), (w, h, 7), COLORS[i], mass=w * h * 0.00005)
+            s += geom((u, v, 0), (w, h, 7), colors[i], mass=w * h * 0.00005)
         s += "</body>"
     return s
 
 
-def cube(x, y, a):
+def cube(x, y, a, colors):
     s = free("cube", x, y, 30.05, a)
     for layer in range(2):
         if layer:
@@ -109,7 +125,7 @@ def cube(x, y, a):
                         s += geom(
                             p,
                             size,
-                            [*COLORS, WHITE, (251, 103, 20)][2 * k + (side > 0)],
+                            colors[2 * k + (side > 0)],
                             decor,
                             mass=0,
                         )
@@ -118,11 +134,15 @@ def cube(x, y, a):
 
 def marker(rng, scale):
     s = ""
-    for i, x in enumerate([-152, 152]):
-        u, v = rng.uniform(-23, 23, 2) * scale
-        a = rng.uniform(-0.4, 0.4) * scale
+    colors = paints(rng, 2)
+    if rng.random() < 0.4:
+        colors = [COLORS[0], COLORS[2]][:: rng.choice([-1, 1])]
+    for i, x in enumerate([-143, 143]):
+        u = rng.uniform(-22, 22) * scale
+        v = rng.uniform(-51, 68) * scale
+        a = rng.uniform(-0.44, 0.44) * scale
         s += free("pen" + str(i), x + u, v, 8.05, a)
-        s += geom((0, 0, 0), (8, 67, 8), COLORS[2 * i], mass=0.025)
+        s += geom((0, 0, 0), (8, 67, 8), colors[i], mass=0.025)
         for w in (-53, 53):
             s += geom((0, w, 0), (8.1, 2, 8.1), WHITE, decor, mass=0)
         s += "</body>"
@@ -134,11 +154,11 @@ def marker(rng, scale):
     return s
 
 
-def ear(x, y, a):
+def ear(x, y, a, color):
     # T-shaped earbud lying on its back; body frame origin at the head.
     s = free("bud", x, y, 8.05, a)
-    s += geom((0, 0, 0), (10, 9, 8), WHITE, mass=0.008)
-    s += geom((0, -20, 0), (4, 11, 8), WHITE, mass=0.004)
+    s += geom((0, 0, 0), (10, 9, 8), color, mass=0.008)
+    s += geom((0, -20, 0), (4, 11, 8), color, mass=0.004)
     s += '</body><body name="case" pos=".08 0 0">'
     s += geom((0, 0, 2), (33, 25, 2), METAL)
     for d in (-1, 1):
@@ -170,10 +190,15 @@ def scene(task, seed, stress=False):
     elif task == "marker":
         s += marker(rng, scale)
     elif task == "cube":
-        s += cube(*rng.uniform(-48, 48, 2) * scale, rng.uniform(-0.34, 0.34) * scale)
+        s += cube(
+            *rng.uniform(-48, 48, 2) * scale,
+            rng.uniform(-0.34, 0.34) * scale,
+            paints(rng, 6),
+        )
     elif task == "airpods":
-        x, y = rng.uniform(-28, 28, 2) * scale
-        s += ear(x - 95, y, rng.uniform(-0.32, 0.32) * scale)
+        x = rng.uniform(-164, -26) if rng.random() < 0.65 else rng.uniform(175, 201)
+        y = rng.uniform(-60, 69) * scale
+        s += ear(x, y, rng.uniform(-0.4, 0.4) * scale, paints(rng, 1)[0])
     else:
         raise ValueError(task)
     return s + "</worldbody><actuator>" + acts + "</actuator></mujoco>"

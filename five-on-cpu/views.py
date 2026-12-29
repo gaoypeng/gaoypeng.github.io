@@ -1,7 +1,7 @@
 """Render synchronized, unlabelled views from saved 50 Hz MuJoCo trajectories.
 
 Run python views.py -j 4. Each resulting .npy is a memory-mapped RGB
-video. All layers are synchronized over 163 moving frames and a 15-frame hold.
+video. Each layer ends together at frame 325. The compositor adds a 30-frame hold.
 """
 
 import argparse
@@ -23,14 +23,14 @@ import numpy as np
 from sim import CORNERS
 
 CAMERAS = {
-    "jepa": ((0, 0.013, 0.044), 0.354, 90, -57),
+    "jepa": ((0, 0.018, 0.044), 0.370, 90, -57),
     "cube": ((0, -0.008, 0.087), 0.313, 126, -35),
-    "marker": ((0, -0.008, 0.086), 0.355, 99, -37),
-    "airpods": ((-0.040, -0.017, 0.057), 0.292, 73, -44),
-    "tracking": ((-0.041, -0.017, 0.046), 0.325, 88, -54),
+    "marker": ((0, 0.013, 0.086), 0.379, 99, -37),
+    "airpods": ((0.015, 0.003, 0.068), 0.34, 73, -44),
+    "tracking": ((-0.041, 0.021, 0.046), 0.381, 88, -54),
 }
-FRAMES = 178
-MOTION = FRAMES - 15
+FRAMES = 356
+MOTION = FRAMES - 30
 
 
 def studio(xml, W, H):
@@ -179,7 +179,7 @@ def frame_camera(cam, task, u):
         if task == "jepa":
             cam.lookat[1] -= 0.092 * close
         elif task == "tracking":
-            cam.lookat[:2] += np.array([0.041, -0.064]) * close
+            cam.lookat[:2] += np.array([0.041, -0.104]) * close
         else:
             cam.lookat[2] -= 0.018 * close
             cam.lookat[1] += 0.028 * close
@@ -198,7 +198,7 @@ def render(args):
     task, index, root, out = args
     name = f"{task}-{index}"
     width, height = (
-        (1280, 532) if not index else (640, 266) if index < 4 else (320, 133)
+        (1920, 800) if not index else (960, 400) if index < 4 else (480, 200)
     )
     with np.load(root / (name + ".npz")) as z:
         m = studio(str(z["xml"]), width, height)
@@ -207,17 +207,23 @@ def render(args):
     cam = mj.MjvCamera()
     mj.mjv_defaultCamera(cam)
     tmp = out / (name + ".tmp")
+    n = MOTION - (0 if not index else 76 if index < 4 else 150)
+    velocity = np.empty(m.nv)
     layer = np.lib.format.open_memmap(
-        tmp, mode="w+", dtype="uint8", shape=(FRAMES, height, width, 3)
+        tmp, mode="w+", dtype="uint8", shape=(n, height, width, 3)
     )
     with mj.Renderer(m, height, width) as r:
-        for frame in range(MOTION):
-            u = frame / (MOTION - 1)
-            d.qpos[:] = states[round(u * (len(states) - 1))]
+        for frame in range(n):
+            u = frame / (n - 1)
+            # Sample subframes on the joint manifold, including free-body rotations.
+            step = u * (len(states) - 1)
+            j = min(int(step), len(states) - 2)
+            d.qpos[:] = states[j]
+            mj.mj_differentiatePos(m, velocity, 1.0, states[j], states[j + 1])
+            mj.mj_integratePos(m, d.qpos, velocity, step - j)
             mj.mj_forward(m, d)
             frame_camera(cam, task, u)
             layer[frame] = draw_view(r, d, cam)
-    layer[MOTION:] = layer[MOTION - 1]
     layer.flush()
     del layer
     tmp.replace(out / (name + ".npy"))
@@ -229,7 +235,7 @@ def main():
     p.add_argument("-j", type=int, default=2)
     p.add_argument("--tasks", nargs="+", choices=tuple(CAMERAS), default=list(CAMERAS))
     p.add_argument("--root", type=Path, default=Path("runs"))
-    p.add_argument("--out", type=Path, default=Path("/tmp/mosaic"))
+    p.add_argument("--out", type=Path, default=Path("/tmp/mosaic60"))
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     jobs = [(t, i, args.root, args.out) for t in args.tasks for i in range(16)]

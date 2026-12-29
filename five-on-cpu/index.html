@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five on CPU · 4,343 bytes of robot control</title>
+<title>Five on CPU · 4,918 bytes of robot control</title>
 <meta name="description" content="Watch one compact Python policy tackle five tabletop tasks in MuJoCo. Inspect 500 held-out trials and download the code.">
 <link rel="canonical" href="https://gaoypeng.github.io/five-on-cpu/">
-<meta property="og:title" content="Five on CPU · 4,343 bytes of robot control">
+<meta property="og:title" content="Five on CPU · 4,918 bytes of robot control">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gaoypeng.github.io/five-on-cpu/">
-<meta property="og:image" content="https://gaoypeng.github.io/five-on-cpu/media/poster.jpg">
+<meta property="og:image" content="https://gaoypeng.github.io/five-on-cpu/media/poster.jpg?v=12">
 <meta property="og:image:alt" content="A tabletop manipulation task in the MuJoCo simulation.">
 <meta property="og:description" content="Five tasks. One compact RGB policy. Watch the first 16 trials of each task and check all 500 results.">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,14 +74,14 @@ figcaption svg{width:55px}
 <header>
 <h1><svg aria-hidden="true" viewBox="0 0 44 44"><g stroke="none" fill="currentColor"><rect x="1" y="1" width="19" height="19" rx="4"/><rect x="24" y="1" width="19" height="19" rx="4"/><rect x="1" y="24" width="19" height="19" rx="4"/><rect x="24" y="24" width="19" height="19" rx="4"/></g><circle cx="22" cy="22" r="8" stroke="#f7f7f4" stroke-width="3" fill="currentColor"/></svg>Five on CPU</h1>
 <nav aria-label="Downloads">
-<a class="link primary" href="media/demo.mp4" download="five-on-cpu.mp4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download MP4</a>
-<a class="link" href="five-on-cpu.zip" download><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5 1 10l5 5m8-10 5 5-5 5M12 2 8 18"/></svg>Source ZIP</a>
+<a class="link primary" href="media/demo.mp4?v=12" download="five-on-cpu-1080p60.mp4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download MP4</a>
+<a class="link" href="five-on-cpu.zip?v=12" download><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5 1 10l5 5m8-10 5 5-5 5M12 2 8 18"/></svg>Source ZIP</a>
 </nav>
 </header>
 <main>
-<p class="intro">One 4,343-byte Python policy. Five simulated tasks. 498 of 500 held-out trials passed.</p>
+<p class="intro">One 4,918-byte Python policy. Five simulated tasks. 499 of 500 held-out trials passed.</p>
 <figure>
-<video autoplay playsinline muted loop controls poster="media/poster.jpg" src="media/demo.mp4" aria-label="Five simulated manipulation tasks" aria-describedby="video-caption"></video>
+<video autoplay playsinline muted loop controls poster="media/poster.jpg?v=12" src="media/demo.mp4?v=12" aria-label="Five simulated manipulation tasks" aria-describedby="video-caption"></video>
 <figcaption id="video-caption">
 <svg aria-hidden="true" width="77" height="20" viewBox="0 0 77 20" fill="currentColor">
 <g fill="currentColor" stroke="none">
@@ -90,18 +90,18 @@ figcaption svg{width:55px}
 </g>
 <path d="M60 3h18.5M60 8h18.5M60 13h18.5M60 18h18.5" stroke-width="3.5" stroke-dasharray="3.5 1.5" stroke-linecap="butt" transform="translate(-1.5 -.5)"/>
 </svg>
-<span>Each task expands from one trial to four, then sixteen. The video shows the first 16 test resets per task in order. All 80 passed. The scores cover all 500 trials.</span>
+<span><strong>1080p · 60 fps · 29.67 s</strong> &nbsp; Each task expands from one trial to four, then sixteen. The video shows the first 16 test resets per task in order. The one miss is visible in the earbud chapter. The scores cover all 500 trials.</span>
 </figcaption>
 </figure>
 <section aria-labelledby="score">
 <div>
-<p class="label">Held-out results · V1.1</p>
-<h2 id="score" class="metric"><span>498</span> / 500 passed</h2>
-<p>We diagnosed failures on 60 development seeds per task, added first-frame calibration and froze the policy. On those development cases the calibrated controller passed 299/300. We then tested 100 new random seeds per task. These results apply to this simulated distribution.</p>
+<p class="label">Held-out results · V1.2</p>
+<h2 id="score" class="metric"><span>499</span> / 500 passed</h2>
+<p>After 300 passes in 300 development trials, we froze the policy and drew 100 new seeds per task. The same two simulated grippers handle every task on CPU. Each run starts from synthetic overhead RGB.</p>
 <div class="links">
-<a class="link" href="results/test.csv">Test CSV</a>
-<a class="link" href="results/development.csv">Development CSV</a>
-<a class="link" href="results/manifest.json">Run manifest (JSON)</a>
+<a class="link" href="results/test.csv?v=12">Test CSV</a>
+<a class="link" href="results/development.csv?v=12">Development CSV</a>
+<a class="link" href="results/manifest.json?v=12">Run manifest (JSON)</a>
 </div>
 </div>
 <div>
@@ -111,22 +111,27 @@ figcaption svg{width:55px}
 <tr><td>Arrange J, E, P and A</td><td>100 / 100</td></tr>
 <tr><td>Turn one cube face and set the cube down</td><td>100 / 100</td></tr>
 <tr><td>Stand two markers in a cup</td><td>100 / 100</td></tr>
-<tr><td>Insert an earbud and close the lid</td><td>100 / 100</td></tr>
-<tr><td>Return J to its place after four pushes</td><td>98 / 100</td></tr>
+<tr><td>Insert an earbud and close the lid</td><td>99 / 100</td></tr>
+<tr><td>Return J to its place after four pushes</td><td>100 / 100</td></tr>
 </tbody>
 </table>
-<p style="font-size:14px">Two recovery trials exceeded the 5 mm alignment limit. Seed 175187923 reached 8.69 mm and seed 304179955 reached 5.33 mm. Both finished aligned after the fourth push.</p>
+<p style="font-size:14px">In tile 15 of the earbud chapter, the lid missed the 4° limit. Its angle reached 5.43° during scoring. The earbud itself was seated within 0.062 mm.</p>
 </div>
 </section>
 <section aria-label="Experiment design">
 <div>
 <h2>What changed each trial?</h2>
-<p>The overhead view kept the same angle. We varied image translation, lighting through RGB channel gains, and contact friction. The first four tasks also varied starting positions and yaw. The fifth varied the timing and strength of four pushes.</p>
+<p>All 24 letter orders appeared, and each letter took 100 different colors. The red and blue markers traded sides. Their angles and spacing changed independently. We also varied camera translation, lighting, friction and the four pushes on J.</p>
 </div>
 <div>
-<h2>What fits in 4,343 bytes?</h2>
-<p>Color detection, calibration and motion rules for simplified Cartesian grippers. The policy reads synthetic RGB and assumes known colors and targets. It uses no neural network or training data. Libraries, simulation and low-level servos are separate.</p>
+<h2>What fits in 4,918 bytes?</h2>
+<p>The Python code calibrates the camera, recognizes letter shapes and controls the grippers. It assumes vivid objects, known dimensions and fixed targets. It uses no neural network or demonstrations. The byte count excludes libraries, simulation and low-level servos.</p>
 </div>
+</section>
+<section aria-label="Paired test">
+<div><h2>What if every letter is purple?</h2></div>
+<div><p style="margin:0">We replayed the same scenes with all letters and both marker bodies painted one color. The policy still passed 100/100 letter trials and 100/100 marker trials. These paired runs are separate from the 500 above.</p>
+<div class="links"><a class="link" href="results/same-color.csv">Same-color results</a><a class="link" href="https://github.com/gaoypeng/gaoypeng.github.io/blob/main/five-on-cpu/same_color.py">Reproduce the check ↗</a></div></div>
 </section>
 <footer>
 <span>Independent CPU simulation inspired by <a href="https://trinkle23897.github.io/beating-neural-nets/#en-hl">Jiayi Weng</a> and <a href="https://roboparty.github.io/INTACT-Zero/">INTACT-Zero</a>. No hardware tests.</span>

@@ -9,6 +9,7 @@ import csv
 import argparse
 import json
 import time
+import xml.etree.ElementTree as ET
 import numpy as np
 import cv2
 from protocol import read, TASKS
@@ -19,6 +20,18 @@ from calibrate import calibrated
 def trial(job):
     task, seed, index, record = job
     sim = Trial(task, seed, stress=True)
+    reset = {}
+    tree = ET.fromstring(sim.xml)
+    for name in sim.objs:
+        body = tree.find(f".//body[@name='{name}']")
+        colors = list(dict.fromkeys(g.get("rgba") for g in body.iter("geom")))
+        reset[name] = dict(
+            xy_mm=[round(1000 * float(v), 3) for v in body.get("pos").split()[:2]],
+            yaw_rad=float(body.get("euler").split()[2]),
+            rgb=[
+                [round(float(v) * 255) for v in color.split()[:3]] for color in colors
+            ],
+        )
     poses = []
     if record:
         advance = sim.send
@@ -51,6 +64,7 @@ def trial(job):
         "events": json.dumps(sim.events),
         "returns": json.dumps(sim.returns),
         "error": error,
+        "initial": json.dumps(reset, separators=(",", ":")),
     }
 
 

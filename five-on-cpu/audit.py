@@ -53,6 +53,49 @@ def verify(path, seeds):
     return rows
 
 
+def coverage(rows):
+    def objects(task):
+        resets = [json.loads(r["initial"]) for r in rows if r["task"] == task]
+        check(task, len({str(r) for r in resets}) == len(resets))
+        return resets
+
+    for task in TASKS:
+        objects(task)
+    letters = objects("jepa")
+    orders = {tuple(sorted(r, key=lambda c: r[c]["xy_mm"][0])) for r in letters}
+    print(
+        "JEPA orders",
+        len(orders),
+        "distinct RGBs per letter",
+        [len({tuple(r[c]["rgb"][0]) for r in letters}) for c in "JEPA"],
+    )
+    pens = objects("marker")
+    for i in ("pen0", "pen1"):
+        print("Blue on", i, sum(r[i]["rgb"][0] == [37, 107, 230] for r in pens))
+    print(
+        "Left marker nearer",
+        sum(r["pen0"]["xy_mm"][1] < r["pen1"]["xy_mm"][1] for r in pens),
+    )
+    print("Earbud on right", sum(r["bud"]["xy_mm"][0] > 80 for r in objects("airpods")))
+    with open("results/same-color.csv") as f:
+        paired = list(csv.DictReader(f))
+    check(
+        "paired order",
+        [(r["task"], r["seed"], r["original"]) for r in paired]
+        == [
+            (r["task"], r["seed"], r["passed"])
+            for r in rows
+            if r["task"] in ("jepa", "marker")
+        ],
+    )
+    for task in ("jepa", "marker"):
+        print(
+            "Same color",
+            task,
+            sum(int(r["same_color"]) for r in paired if r["task"] == task),
+        )
+
+
 if __name__ == "__main__":
     cfg = read()
     check("seed overlap", set(cfg["development"]).isdisjoint(cfg["test"]))
@@ -65,6 +108,7 @@ if __name__ == "__main__":
     check("budget", size <= 5000)
     for key in ["development", "test"]:
         rows = verify(f"results/{key}.csv", cfg[key])
+    coverage(rows)
     if len(sys.argv) > 1:
         rerun = verify(sys.argv[1], cfg["test"])
         print("Exact CSV records match:", rows == rerun)

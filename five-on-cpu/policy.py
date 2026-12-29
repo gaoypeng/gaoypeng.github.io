@@ -1,5 +1,3 @@
-"""Five tabletop controllers. No learned weights or state queries."""
-
 from math import cos, pi, sin
 
 import cv2
@@ -12,7 +10,6 @@ def play(task, see, send):
     t = 0
 
     def go(i, n, **kw):
-        """Smoothstep from the previous command over n control ticks."""
         nonlocal t
         p = q[i].copy()
         r = p.copy()
@@ -27,24 +24,44 @@ def play(task, see, send):
     im = see()
 
     def find(k, u=0, v=0):
-        # Calibrated 1 mm/px. Axes are within 45 degrees of nominal.
-        c = np.array(
-            [
-                (37, 107, 230),
-                (30, 176, 106),
-                (224, 48, 74),
-                (248, 183, 28),
-                (251, 103, 20),
-                (246, 246, 246),
-            ][k]
+        mask = cv2.inRange(
+            cv2.cvtColor(im, cv2.COLOR_RGB2HSV), (0, 180, 150), (180, 255, 255)
         )
-        m = cv2.inRange(im, (c - 24).astype(float), (c + 24).astype(float))
-        pixels = cv2.findNonZero(m)
-        if pixels is None:
-            raise ValueError("object missing")
-        (x, y), _, a = cv2.minAreaRect(pixels)
-        a = ((45 - a) % 90 - 45) * pi / 180
-        return x - 300 + u * cos(a) - v * sin(a), 200 - y + u * sin(a) + v * cos(a), a
+        blobs = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
+        if task == "cube":
+            blobs = [cv2.findNonZero(mask)]
+        for b in blobs:
+            if task == "marker" and cv2.contourArea(b) < 200:
+                continue
+            (x, y), _, a = cv2.minAreaRect(b)
+            a = ((45 - a) % 90 - 45) * pi / 180
+            c, s = cos(a), sin(a)
+
+            def ink(i, j):
+                return mask[round(y - i * s - j * c), round(x + i * c - j * s)]
+
+            if task == "tracking":
+                if x > 210 and y > 244:
+                    continue
+                if y < 32:
+                    h = ((b - [x, y]) @ [s, c]).max() - 27
+                    x, y = x + h * s, y + h * c
+            elif task == "jepa":
+                label = (
+                    0
+                    if not ink(-17, 18)
+                    else 3
+                    if ink(17, -12)
+                    else 1
+                    if ink(0, -22)
+                    else 2
+                )
+                if label != k:
+                    continue
+            elif task == "marker" and (x > 300) != bool(k):
+                continue
+            return x - 300 + u * c - v * s, 200 - y + u * s + v * c, a
+        raise ValueError("object missing")
 
     def pick(i, x, y, a, h, w, g):
         go(i, 23, x=x, y=y, a=a, f=w)
@@ -77,7 +94,7 @@ def play(task, see, send):
             im = see()
             x, y, a = find(0)
             if y > -70:
-                go(0, 15)
+                go(0, 21)
                 im = see()
                 letter(0)
                 go(0, 16, x=-275, y=-85)
@@ -98,7 +115,7 @@ def play(task, see, send):
         go(0, 20, z=165)
     elif task == "marker":
         for i in range(2):
-            pick(i, *find(i * 2, 0, 24), 8, 16, 6)
+            pick(i, *find(i, 0, 24), 8, 16, 6)
             go(i, 22, z=182)
             go(i, 27, a=0, b=pi / 2)
             go(i, 22, x=34 * i - 17, y=40)
@@ -108,7 +125,7 @@ def play(task, see, send):
             go(i, 20, x=500 * i - 250)
     elif task == "airpods":
         pick(1, *find(5, 0, 11), 8, 17, 8)
-        go(1, 19, z=126)
+        go(1, 22, z=162)
         go(1, 24, a=0, b=pi / 2)
         place(1, 80, 0, 55, 17)
         go(1, 18, x=245)

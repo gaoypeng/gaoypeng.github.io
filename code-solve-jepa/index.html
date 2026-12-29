@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five on CPU · 4,918 bytes of robot control</title>
+<meta name="description" content="Watch one compact Python policy tackle five tabletop tasks in MuJoCo. Inspect 500 held-out trials and download the code.">
+<link rel="canonical" href="https://gaoypeng.github.io/code-solve-jepa/">
+<meta property="og:title" content="Five on CPU · 4,918 bytes of robot control">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gaoypeng.github.io/code-solve-jepa/">
+<meta property="og:image" content="https://gaoypeng.github.io/code-solve-jepa/media/poster.jpg?v=12">
+<meta property="og:image:alt" content="A tabletop manipulation task in the MuJoCo simulation.">
+<meta property="og:description" content="Five tasks. One compact RGB policy. Watch the first 16 trials of each task and check all 500 results.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F7F7F4">
+<style>
+:root{--paper:#f7f7f4;--ink:#162331;--blue:#1859cc;--muted:#52616e;--line:#d7dcd9}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 auto;padding:0 24px;max-width:1100px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+svg{flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header,nav,.link,figcaption,footer,h1,.links{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}
+header{padding:27px 0 17px}
+h1{font-size:clamp(35px,4.6vw,54px);line-height:1;letter-spacing:-.065em;margin:0;gap:12px}
+h1 svg{width:.95em;height:.95em;color:var(--blue)}
+nav,.links{gap:21px;font-size:14px;font-weight:600}
+.link{gap:7px;text-decoration:none;font-weight:600;min-height:42px}
+.link:hover{text-decoration:underline}
+.primary{background:var(--blue);color:white;padding:10px 16px;border-radius:9px}
+.primary:hover{background:#134caa;text-decoration:none}
+p{margin:14px 0 0;color:var(--muted)}
+.intro{font-size:clamp(17px,2vw,21px);line-height:1.4;letter-spacing:-.018em;margin:0 0 20px}
+figure{margin:0}
+video{display:block;width:100%;aspect-ratio:16 / 9;object-fit:contain;background:var(--ink);border-radius:15px;box-shadow:0 3px 9px #1623310f}
+figcaption{padding:15px 0 26px;gap:13px;color:var(--muted);font-size:14px}
+figcaption svg{color:var(--blue)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:37px 0 40px;border-top:1px solid var(--line)}
+.label{font:600 12px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace;color:var(--blue);text-transform:uppercase;letter-spacing:.09em;margin:0 0 12px}
+h2{font-size:clamp(26px,3vw,32px);font-weight:650;line-height:1.18;letter-spacing:-.035em;margin:0}
+.metric{font-size:clamp(33px,4vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.metric span{color:var(--blue)}
+.links{margin-top:12px;flex-wrap:wrap;column-gap:20px;row-gap:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;font-weight:500;border-bottom:1px solid var(--line);padding:10px 0}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+td:last-child{font-weight:650}
+thead th{font-size:13px;color:var(--muted);padding-top:0}
+footer{padding:20px 0 38px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap;color:var(--muted)}
+@media(max-width:730px){
+body{padding:0 16px}
+header{padding:19px 0 13px;flex-wrap:wrap;gap:14px}
+h1{gap:7px}
+nav{gap:17px;font-size:14px}
+video{border-radius:10px}
+figcaption{font-size:13px;gap:10px;padding:13px 0 21px}
+.intro{margin-bottom:16px}
+section{grid-template-columns:1fr;gap:23px;padding:27px 0}
+footer{gap:5px}
+}
+@media(max-width:505px){
+header{flex-direction:column;align-items:start}
+nav{width:100%}
+.primary{justify-content:center;flex:1}
+nav a:last-child{flex:1;justify-content:center;border-radius:9px;background:#e7edf7}
+figcaption svg{width:55px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1><svg aria-hidden="true" viewBox="0 0 44 44"><g stroke="none" fill="currentColor"><rect x="1" y="1" width="19" height="19" rx="4"/><rect x="24" y="1" width="19" height="19" rx="4"/><rect x="1" y="24" width="19" height="19" rx="4"/><rect x="24" y="24" width="19" height="19" rx="4"/></g><circle cx="22" cy="22" r="8" stroke="#f7f7f4" stroke-width="3" fill="currentColor"/></svg>Five on CPU</h1>
+<nav aria-label="Downloads">
+<a class="link primary" href="media/demo.mp4?v=12" download="code-solve-jepa-1080p60.mp4"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download MP4</a>
+<a class="link" href="code-solve-jepa.zip?v=12" download><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5 1 10l5 5m8-10 5 5-5 5M12 2 8 18"/></svg>Source ZIP</a>
+</nav>
+</header>
+<main>
+<p class="intro">One 4,918-byte Python policy. Five simulated tasks. 499 of 500 held-out trials passed.</p>
+<figure>
+<video autoplay playsinline muted loop controls poster="media/poster.jpg?v=12" src="media/demo.mp4?v=12" aria-label="Five simulated manipulation tasks" aria-describedby="video-caption"></video>
+<figcaption id="video-caption">
+<svg aria-hidden="true" width="77" height="20" viewBox="0 0 77 20" fill="currentColor">
+<g fill="currentColor" stroke="none">
+<rect x="0" y="1" width="18" height="18" rx="3"/>
+<path d="M29 1h8v8h-8zM39 1h8v8h-8zM29 11h8v8h-8zM39 11h8v8h-8z"/>
+</g>
+<path d="M60 3h18.5M60 8h18.5M60 13h18.5M60 18h18.5" stroke-width="3.5" stroke-dasharray="3.5 1.5" stroke-linecap="butt" transform="translate(-1.5 -.5)"/>
+</svg>
+<span><strong>1080p · 60 fps · 29.67 s</strong> &nbsp; Each task expands from one trial to four, then sixteen. The video shows the first 16 test resets per task in order. The one miss is visible in the earbud chapter. The scores cover all 500 trials.</span>
+</figcaption>
+</figure>
+<section aria-labelledby="score">
+<div>
+<p class="label">Held-out results · V1.2</p>
+<h2 id="score" class="metric"><span>499</span> / 500 passed</h2>
+<p>After 300 passes in 300 development trials, we froze the policy and drew 100 new seeds per task. The same two simulated grippers handle every task on CPU. Each run starts from synthetic overhead RGB.</p>
+<div class="links">
+<a class="link" href="results/test.csv?v=12">Test CSV</a>
+<a class="link" href="results/development.csv?v=12">Development CSV</a>
+<a class="link" href="results/manifest.json?v=12">Run manifest (JSON)</a>
+</div>
+</div>
+<div>
+<table aria-label="Held-out trials by task">
+<thead><tr><th scope="col">Tabletop task</th><th scope="col">Passed</th></tr></thead>
+<tbody>
+<tr><td>Arrange J, E, P and A</td><td>100 / 100</td></tr>
+<tr><td>Turn one cube face and set the cube down</td><td>100 / 100</td></tr>
+<tr><td>Stand two markers in a cup</td><td>100 / 100</td></tr>
+<tr><td>Insert an earbud and close the lid</td><td>99 / 100</td></tr>
+<tr><td>Return J to its place after four pushes</td><td>100 / 100</td></tr>
+</tbody>
+</table>
+<p style="font-size:14px">In tile 15 of the earbud chapter, the lid missed the 4° limit. Its angle reached 5.43° during scoring. The earbud itself was seated within 0.062 mm.</p>
+</div>
+</section>
+<section aria-label="Experiment design">
+<div>
+<h2>What changed each trial?</h2>
+<p>All 24 letter orders appeared, and each letter took 100 different colors. The red and blue markers traded sides. Their angles and spacing changed independently. We also varied camera translation, lighting, friction and the four pushes on J.</p>
+</div>
+<div>
+<h2>What fits in 4,918 bytes?</h2>
+<p>The Python code calibrates the camera, recognizes letter shapes and controls the grippers. It assumes vivid objects, known dimensions and fixed targets. It uses no neural network or demonstrations. The byte count excludes libraries, simulation and low-level servos.</p>
+</div>
+</section>
+<section aria-label="Paired test">
+<div><h2>What if every letter is purple?</h2></div>
+<div><p style="margin:0">We replayed the same scenes with all letters and both marker bodies painted one color. The policy still passed 100/100 letter trials and 100/100 marker trials. These paired runs are separate from the 500 above.</p>
+<div class="links"><a class="link" href="results/same-color.csv">Same-color results</a><a class="link" href="https://github.com/gaoypeng/gaoypeng.github.io/blob/main/code-solve-jepa/same_color.py">Reproduce the check ↗</a></div></div>
+</section>
+<footer>
+<span>Independent CPU simulation inspired by <a href="https://trinkle23897.github.io/beating-neural-nets/#en-hl">Jiayi Weng</a> and <a href="https://roboparty.github.io/INTACT-Zero/">INTACT-Zero</a>. No hardware tests.</span>
+<a class="link" href="https://github.com/gaoypeng/gaoypeng.github.io/tree/main/code-solve-jepa#readme">Methods and source on GitHub ↗</a>
+</footer>
+</main>
+</body>
+</html>

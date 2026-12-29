@@ -53,7 +53,7 @@ def header(k, score, nbytes):
     ]:
         p.text((x, 67), val, color, font(39), anchor="rm")
         p.text((x, 129), cap, MUTE, font(20, ""), anchor="rm")
-    p.text((54, 1031), "gaoypeng.github.io/five-on-cpu", INK, font(22), anchor="lm")
+    p.text((54, 1031), "gaoypeng.github.io/code-solve-jepa", INK, font(22), anchor="lm")
     p.text(
         (1866, 1031),
         "MuJoCo simulation   /   CPU   /   Accelerated",
